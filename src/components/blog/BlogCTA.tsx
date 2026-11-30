@@ -15,9 +15,12 @@ export function BlogCTA() {
           Discover how our transportation technology can help you improve
           visibility, reduce costs and manage your fleet more efficiently.
         </p>
-        <div className="mt-8">
+        <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
           <Button href="/contact" variant="primary">
             Get Started
+          </Button>
+          <Button href="/services" variant="secondary">
+            Our Services
           </Button>
         </div>
       </div>

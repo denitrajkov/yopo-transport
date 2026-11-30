@@ -6,16 +6,9 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: "*",
       allow: "/",
-      // /api/ is the site's own form endpoints; the rest are leftover
-      // WordPress paths from the old site.
-      disallow: [
-        "/api/",
-        "/wp-admin/",
-        "/wp-includes/",
-        "/wp-content/",
-        "/feed/",
-        "/*/feed/",
-      ],
+      // Old WordPress paths (/wp-*, /feed…) are deliberately NOT blocked here:
+      // Google must be able to crawl them to see the 410 Gone from src/proxy.ts.
+      disallow: ["/api/"],
     },
     sitemap: `${siteConfig.siteUrl}/sitemap.xml`,
   };

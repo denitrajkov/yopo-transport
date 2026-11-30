@@ -766,12 +766,14 @@ export function getPostBySlug(slug: string): BlogPost | undefined {
 }
 
 export function getRelatedPosts(post: BlogPost, count = 3): BlogPost[] {
-  const sameCategory = getAllPosts().filter(
-    (candidate) => candidate.slug !== post.slug && candidate.category === post.category
-  );
-  const others = getAllPosts().filter(
-    (candidate) => candidate.slug !== post.slug && candidate.category !== post.category
-  );
+  const all = getAllPosts();
+  const index = all.findIndex((candidate) => candidate.slug === post.slug);
+  // Start after the current post and wrap around, so every post is linked from
+  // the posts before it (not just the first few in the list) — better internal
+  // linking for Google.
+  const rotated = [...all.slice(index + 1), ...all.slice(0, Math.max(index, 0))];
+  const sameCategory = rotated.filter((candidate) => candidate.category === post.category);
+  const others = rotated.filter((candidate) => candidate.category !== post.category);
   return [...sameCategory, ...others].slice(0, count);
 }
 

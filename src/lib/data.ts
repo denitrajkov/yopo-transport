@@ -574,15 +574,6 @@ export const teamMembers: TeamMember[] = [
     email: "bruno@yopoexpedite.com",
   },
   {
-    id: "team-45",
-    name: "Fox Najdovski",
-    role: "Dispatcher",
-    department: "Dispatch",
-    phone: siteConfig.phone,
-    extension: "127",
-    email: "fox@yopoexpedite.com",
-  },
-  {
     id: "team-46",
     name: "James Matev",
     role: "Dispatcher",
