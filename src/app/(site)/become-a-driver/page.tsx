@@ -6,7 +6,7 @@ import { siteConfig } from "@/lib/data";
 
 const pageTitle = "CDL Truck Driver Jobs – Chicago Area | Yopo Expedite";
 const pageDescription =
-  "Now hiring CDL-A truck drivers in the Chicago area. Competitive pay, steady miles, modern equipment, and a safety-first team that has your back. Apply today.";
+  "CDL-A owner operator jobs in Chicago: 88% of gross, $10,000+ weekly gross potential, home on weekends & 24/7 dispatch. Apply online in minutes.";
 
 export const metadata: Metadata = {
   title: { absolute: pageTitle },
