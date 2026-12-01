@@ -65,13 +65,7 @@ const iconProps = {
   "aria-hidden": true,
 };
 
-type JobDetail = {
-  value: string;
-  label: string;
-  icon: ReactNode;
-  /** Wording for the JobPosting description; defaults to "<value> <label>". */
-  summary?: string;
-};
+type JobDetail = { value: string; label: string; icon: ReactNode };
 
 // Shown on the page AND used in the JobPosting description below, so the
 // structured data never claims anything that isn't visible.
@@ -101,10 +95,8 @@ const jobDetails: JobDetail[] = [
     ),
   },
   {
-    value: "~1 Week",
-    label: "Home Time",
-    // Same wording as the driver chatbot (src/lib/chatbot.ts).
-    summary: "Around a week of home time",
+    value: "Home",
+    label: "On Weekends",
     icon: (
       <svg {...iconProps}>
         <path strokeLinecap="round" strokeLinejoin="round" d="M3.5 11 12 4l8.5 7" />
@@ -130,9 +122,7 @@ const jobDetails: JobDetail[] = [
 const jobPostingDescription = [
   `<p>${introText}</p>`,
   "<ul>",
-  ...jobDetails.map(
-    (detail) => `<li>${detail.summary ?? `${detail.value} ${detail.label.toLowerCase()}`}</li>`,
-  ),
+  ...jobDetails.map((detail) => `<li>${detail.value} ${detail.label.toLowerCase()}</li>`),
   "</ul>",
   `<p>${earningsNote}</p>`,
   "<p>What happens next:</p>",

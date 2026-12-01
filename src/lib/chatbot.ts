@@ -42,7 +42,7 @@ export const chatFaqs: ChatFaq[] = [
     id: "home-time",
     question: "How often will I be home?",
     answer:
-      "Plan on around a week of home time — we work it out with each driver and plan routes ahead so you know what's coming. Tell the recruiter what schedule works for you.",
+      "You're home on weekends. We plan routes ahead so you know what's coming — tell the recruiter what schedule works for you.",
     keywords: ["home", "home time", "time off", "days off", "schedule", "weekend", "family"],
   },
   {
