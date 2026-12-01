@@ -10,9 +10,56 @@ const inputStyles =
 
 const labelStyles = "mb-1.5 block text-sm font-medium text-navy-900";
 
+// Vercel rejects request bodies over 4.5 MB before they reach our API route,
+// so keep the upload safely under that.
+const MAX_UPLOAD_BYTES = 4 * 1024 * 1024;
+// Phone photos are often 3–8 MB; shrink anything bigger than this.
+const SHRINK_ABOVE_BYTES = 1.5 * 1024 * 1024;
+const MAX_IMAGE_SIDE = 2400;
+
+const ERROR_MESSAGES = {
+  generic: "Something went wrong. Please try again or contact us directly.",
+  tooLarge:
+    "Your CDL file is too large. Please upload a photo or a PDF under 4 MB.",
+  rateLimited:
+    "Too many attempts. Please wait a few minutes and try again, or contact us directly.",
+};
+
+/**
+ * Re-encodes a large photo as a smaller JPEG (still easily readable).
+ * Returns the original file if it's not an image, already small, or the
+ * browser can't decode it (e.g. HEIC on desktop Chrome).
+ */
+async function shrinkImage(file: File): Promise<File> {
+  if (!file.type.startsWith("image/") || file.size <= SHRINK_ABOVE_BYTES) return file;
+  try {
+    const bitmap = await createImageBitmap(file, { imageOrientation: "from-image" });
+    const scale = Math.min(1, MAX_IMAGE_SIDE / Math.max(bitmap.width, bitmap.height));
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.round(bitmap.width * scale);
+    canvas.height = Math.round(bitmap.height * scale);
+    canvas.getContext("2d")?.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+    bitmap.close();
+    const blob = await new Promise<Blob | null>((resolve) =>
+      canvas.toBlob(resolve, "image/jpeg", 0.85),
+    );
+    if (!blob || blob.size >= file.size) return file;
+    const name = `${file.name.replace(/\.[^.]+$/, "") || "cdl"}.jpg`;
+    return new File([blob], name, { type: "image/jpeg" });
+  } catch {
+    return file;
+  }
+}
+
 export function BecomeDriverForm() {
   const router = useRouter();
   const [status, setStatus] = useState<Status>("idle");
+  const [errorMessage, setErrorMessage] = useState(ERROR_MESSAGES.generic);
+
+  function fail(message: string) {
+    setErrorMessage(message);
+    setStatus("error");
+  }
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -22,20 +69,38 @@ export function BecomeDriverForm() {
     const formData = new FormData(form);
 
     try {
+      const cdl = formData.get("cdl");
+      if (cdl instanceof File && cdl.size > 0) {
+        const upload = await shrinkImage(cdl);
+        if (upload.size > MAX_UPLOAD_BYTES) {
+          fail(ERROR_MESSAGES.tooLarge);
+          return;
+        }
+        formData.set("cdl", upload);
+      }
+
       const response = await fetch("/api/driver-application", {
         method: "POST",
         body: formData,
       });
+      if (response.status === 413) {
+        fail(ERROR_MESSAGES.tooLarge);
+        return;
+      }
+      if (response.status === 429) {
+        fail(ERROR_MESSAGES.rateLimited);
+        return;
+      }
       const result = await response.json();
 
       if (result.success) {
         form.reset();
         router.push("/become-a-driver/thank-you");
       } else {
-        setStatus("error");
+        fail(ERROR_MESSAGES.generic);
       }
     } catch {
-      setStatus("error");
+      fail(ERROR_MESSAGES.generic);
     }
   }
 
@@ -184,7 +249,7 @@ export function BecomeDriverForm() {
 
       {status === "error" ? (
         <p role="alert" className="text-sm text-red-600">
-          Something went wrong. Please try again or contact us directly.
+          {errorMessage}
         </p>
       ) : null}
     </form>
