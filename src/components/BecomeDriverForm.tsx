@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
+import { trackEvent } from "@/lib/fbq";
 
 type Status = "idle" | "submitting" | "success" | "error";
 
@@ -94,6 +95,9 @@ export function BecomeDriverForm() {
       const result = await response.json();
 
       if (result.success) {
+        // Only after the API confirmed the application was sent. Event name
+        // only — no form data goes to Meta.
+        trackEvent("Lead");
         form.reset();
         router.push("/become-a-driver/thank-you");
       } else {

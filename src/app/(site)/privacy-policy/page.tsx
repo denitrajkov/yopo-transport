@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   },
 };
 
-const lastUpdated = "September 11, 2026";
+const lastUpdated = "December 3, 2026";
 
 export default function PrivacyPolicyPage() {
   return (
@@ -100,6 +100,16 @@ export default function PrivacyPolicyPage() {
               signed in, remember your preferences, and understand how our
               site is used. You can control cookies through your browser
               settings; disabling them may affect some site functionality.
+            </p>
+            <p className="mt-5 text-base leading-relaxed text-navy-700">
+              With your consent, we use the Meta Pixel (provided by Meta
+              Platforms, Inc.) to measure the effectiveness of our advertising
+              on Facebook and Instagram. The Meta Pixel uses cookies to record
+              actions such as page visits, submitted driver applications, and
+              clicks on our phone number. We do not send your name, email,
+              phone number, or application details to Meta. You can withdraw
+              your consent at any time through the &quot;Cookie
+              Preferences&quot; link in the footer.
             </p>
 
             <h2 className="font-display mt-10 text-2xl font-semibold text-navy-950 sm:text-[1.75rem]">

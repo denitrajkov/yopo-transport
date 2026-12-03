@@ -4,6 +4,7 @@ import { Analytics } from "@vercel/analytics/next";
 import { siteConfig, socialLinks } from "@/lib/data";
 import { CookieConsent } from "@/components/CookieConsent";
 import { GoogleAnalytics } from "@/components/GoogleAnalytics";
+import { MetaPixel } from "@/components/MetaPixel";
 import "./globals.css";
 
 const inter = Inter({
@@ -103,6 +104,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
         />
         <GoogleAnalytics />
+        <MetaPixel />
         {children}
         <Analytics />
         <CookieConsent />
