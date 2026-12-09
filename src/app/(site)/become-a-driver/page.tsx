@@ -118,9 +118,8 @@ export default function BecomeADriverPage() {
           __html: JSON.stringify(jobPostingJsonLd).replace(/</g, "\\u003c"),
         }}
       />
-      
 
-      <section className="bg-navy-50 py-8 sm:py-12">
+      <section className="bg-navy-50 pb-12 pt-28 sm:pb-16 sm:pt-32">
         <div className="container-page">
           <div className="grid gap-10 lg:grid-cols-[1fr_1.4fr] lg:gap-14">
           <div className="order-last space-y-8 lg:order-first">

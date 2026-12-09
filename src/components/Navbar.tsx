@@ -31,10 +31,14 @@ export function Navbar() {
     };
   }, [isOpen]);
 
+  // Pages without a dark hero start on a light background, so the
+  // transparent navbar (white text) would be unreadable there.
+  const hasNoHero = pathname === "/become-a-driver";
+
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
-        isScrolled || isOpen
+        isScrolled || isOpen || hasNoHero
           ? "bg-navy-950/95 shadow-lg shadow-navy-950/20 backdrop-blur"
           : "bg-gradient-to-b from-navy-950/80 to-transparent"
       }`}
