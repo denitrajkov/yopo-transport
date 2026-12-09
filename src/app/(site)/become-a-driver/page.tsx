@@ -118,21 +118,7 @@ export default function BecomeADriverPage() {
           __html: JSON.stringify(jobPostingJsonLd).replace(/</g, "\\u003c"),
         }}
       />
-      <section className="bg-navy-950 pb-6 pt-24 sm:pt-28">
-        <div className="container-page">
-          <h1 className="font-display text-balance text-2xl font-semibold text-white sm:text-3xl">
-            {jobTitle}
-          </h1>
-          <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm text-navy-200">
-            {jobDetails.map((detail) => (
-              <li key={detail.label}>
-                <span className="font-semibold text-purple-300">{detail.value}</span>{" "}
-                {detail.label.toLowerCase()}
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
+      
 
       <section className="bg-navy-50 py-8 sm:py-12">
         <div className="container-page">
