@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import type { ReactNode } from "react";
 import { BecomeDriverForm } from "@/components/BecomeDriverForm";
 import { siteConfig } from "@/lib/data";
@@ -172,42 +171,17 @@ export default function BecomeADriverPage() {
           __html: JSON.stringify(jobPostingJsonLd).replace(/</g, "\\u003c"),
         }}
       />
-      <section className="relative flex min-h-[50vh] items-end overflow-hidden bg-navy-950 pb-16 pt-32">
-        <div className="absolute inset-0">
-          <Image
-            src="/images/yopo-truck.png"
-            alt="Yopo Expedite driver's truck on the road"
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover object-[center_35%]"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-navy-950 via-navy-950/80 to-navy-950/50" />
-        </div>
-        <div className="container-page relative">
-          <span className="mb-4 inline-block text-xs font-semibold uppercase tracking-[0.25em] text-purple-300">
-            Become a Driver
-          </span>
-          <h1 className="font-display text-balance max-w-3xl text-4xl font-semibold leading-tight text-white sm:text-5xl">
-            Drive With Yopo Expedite
-          </h1>
-          <p className="mt-5 max-w-xl text-balance text-base leading-relaxed text-navy-100/85 sm:text-lg">
-            {introText}
-          </p>
-        </div>
-      </section>
-
-      <section aria-labelledby="job-details-heading" className="bg-navy-950 pb-20 pt-4 sm:pb-24">
+      <section aria-labelledby="job-details-heading" className="bg-navy-950 pb-20 pt-32 sm:pb-24">
         <div className="container-page">
           <span className="text-xs font-semibold uppercase tracking-[0.25em] text-purple-300">
             Job Details
           </span>
-          <h2
+          <h1
             id="job-details-heading"
             className="font-display mt-3 text-balance text-2xl font-semibold text-white sm:text-3xl"
           >
             {jobTitle}
-          </h2>
+          </h1>
           <ul className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {jobDetails.map((detail) => (
               <li
