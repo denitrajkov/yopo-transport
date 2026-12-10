@@ -92,7 +92,7 @@ export function Navbar() {
             </Link>
             <Link
               href="/apply-for-dispatch"
-              className="inline-flex items-center justify-center rounded-full border border-white/30 px-5 py-2.5 text-sm font-semibold tracking-wide text-white transition-all duration-300 hover:border-white/70 hover:bg-white/5"
+              className="inline-flex items-center justify-center rounded-full bg-white px-5 py-2.5 text-sm font-semibold tracking-wide text-navy-950 transition-all duration-300 hover:bg-purple-100 hover:shadow-lg hover:shadow-white/20"
             >
               Apply for Dispatch
             </Link>
@@ -164,7 +164,7 @@ export function Navbar() {
             </Link>
             <Link
               href="/apply-for-dispatch"
-              className="mt-2 inline-flex items-center justify-center rounded-full border border-white/20 px-6 py-3 text-sm font-semibold text-white transition-colors hover:border-white/50"
+              className="mt-2 inline-flex items-center justify-center rounded-full bg-white px-6 py-3 text-sm font-semibold text-navy-950 transition-colors hover:bg-purple-100"
             >
               Apply for Dispatch
             </Link>
