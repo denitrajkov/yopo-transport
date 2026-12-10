@@ -36,13 +36,6 @@ export function Navbar() {
   const hasNoHero =
     pathname === "/become-a-driver" || pathname.startsWith("/apply-for-dispatch");
 
-  // Recruiting pages swap "Request a Quote" for "Apply for Dispatch".
-  const isRecruitingPage =
-    pathname.startsWith("/become-a-driver") || pathname.startsWith("/apply-for-dispatch");
-  const secondaryCta = isRecruitingPage
-    ? { href: "/apply-for-dispatch", label: "Apply for Dispatch" }
-    : { href: "/contact", label: "Request a Quote" };
-
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
@@ -98,10 +91,10 @@ export function Navbar() {
               Become a Driver
             </Link>
             <Link
-              href={secondaryCta.href}
+              href="/apply-for-dispatch"
               className="inline-flex items-center justify-center rounded-full border border-white/30 px-5 py-2.5 text-sm font-semibold tracking-wide text-white transition-all duration-300 hover:border-white/70 hover:bg-white/5"
             >
-              {secondaryCta.label}
+              Apply for Dispatch
             </Link>
           </div>
         </div>
@@ -170,10 +163,10 @@ export function Navbar() {
               Become a Driver
             </Link>
             <Link
-              href={secondaryCta.href}
+              href="/apply-for-dispatch"
               className="mt-2 inline-flex items-center justify-center rounded-full border border-white/20 px-6 py-3 text-sm font-semibold text-white transition-colors hover:border-white/50"
             >
-              {secondaryCta.label}
+              Apply for Dispatch
             </Link>
             <p className="mt-4 text-xs text-navy-300">
               {siteConfig.phone} &middot; {siteConfig.hoursShort}
