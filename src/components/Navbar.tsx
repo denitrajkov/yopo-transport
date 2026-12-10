@@ -33,7 +33,15 @@ export function Navbar() {
 
   // Pages without a dark hero start on a light background, so the
   // transparent navbar (white text) would be unreadable there.
-  const hasNoHero = pathname === "/become-a-driver";
+  const hasNoHero =
+    pathname === "/become-a-driver" || pathname.startsWith("/apply-for-dispatch");
+
+  // Recruiting pages swap "Request a Quote" for "Apply for Dispatch".
+  const isRecruitingPage =
+    pathname.startsWith("/become-a-driver") || pathname.startsWith("/apply-for-dispatch");
+  const secondaryCta = isRecruitingPage
+    ? { href: "/apply-for-dispatch", label: "Apply for Dispatch" }
+    : { href: "/contact", label: "Request a Quote" };
 
   return (
     <header
@@ -90,10 +98,10 @@ export function Navbar() {
               Become a Driver
             </Link>
             <Link
-              href="/contact"
+              href={secondaryCta.href}
               className="inline-flex items-center justify-center rounded-full border border-white/30 px-5 py-2.5 text-sm font-semibold tracking-wide text-white transition-all duration-300 hover:border-white/70 hover:bg-white/5"
             >
-              Request a Quote
+              {secondaryCta.label}
             </Link>
           </div>
         </div>
@@ -162,10 +170,10 @@ export function Navbar() {
               Become a Driver
             </Link>
             <Link
-              href="/contact"
+              href={secondaryCta.href}
               className="mt-2 inline-flex items-center justify-center rounded-full border border-white/20 px-6 py-3 text-sm font-semibold text-white transition-colors hover:border-white/50"
             >
-              Request a Quote
+              {secondaryCta.label}
             </Link>
             <p className="mt-4 text-xs text-navy-300">
               {siteConfig.phone} &middot; {siteConfig.hoursShort}
