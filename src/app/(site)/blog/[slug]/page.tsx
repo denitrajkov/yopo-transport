@@ -140,6 +140,14 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                 <Link className="underline" href="/fleet">Review our equipment and carrier safety information</Link> :
                 <Link className="underline" href="/services/freight-transportation">Plan a nationwide freight shipment</Link>}
             </p>
+            {["Safety", "Maintenance", "Fuel & Costs"].includes(post.category) && (
+              <p className="mt-4 text-navy-800">
+                Run your own truck?{" "}
+                <Link className="font-semibold text-purple-700 underline" href="/become-a-driver">
+                  Explore owner operator routes and apply at Yopo Expedite
+                </Link>.
+              </p>
+            )}
           </div>
 
           <div className="mx-auto mt-16 max-w-3xl">

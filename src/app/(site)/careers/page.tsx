@@ -40,8 +40,8 @@ export default function CareersPage() {
             Build Your Career With Yopo Expedite
           </h1>
           <p className="mt-5 max-w-xl text-balance text-base leading-relaxed text-navy-100/85 sm:text-lg">
-            We&rsquo;re growing our team of dispatchers, safety professionals,
-            and operations staff who care about doing the job right.
+            Explore owner operator opportunities and learn about dispatch,
+            safety and operations roles at Yopo Expedite.
           </p>
         </div>
       </section>
@@ -50,18 +50,18 @@ export default function CareersPage() {
         <div className="container-page flex flex-col items-center justify-between gap-6 rounded-3xl bg-white/[0.04] p-8 text-center sm:flex-row sm:text-left sm:p-10">
           <div>
             <h2 className="font-display text-xl font-semibold text-white">
-              Looking to Drive for Us?
+              Are You a CDL A Owner Operator?
             </h2>
             <p className="mt-2 max-w-lg text-sm leading-relaxed text-navy-200">
-              CDL drivers apply through our dedicated driver application —
-              submit your details and license to get started.
+              Owner operators with at least 2 years of driving experience can
+              apply online. Ask about local, regional and OTR route availability.
             </p>
           </div>
           <Link
             href="/become-a-driver"
             className="inline-flex shrink-0 items-center justify-center rounded-full bg-purple-500 px-7 py-3.5 text-sm font-semibold tracking-wide text-white transition-all duration-300 hover:bg-purple-600 hover:shadow-lg hover:shadow-purple-500/25"
           >
-            Become a Driver
+            Apply as an Owner Operator
           </Link>
         </div>
       </section>
@@ -69,9 +69,8 @@ export default function CareersPage() {
       <section className="bg-white py-24 sm:py-28">
         <div className="container-page">
           <SectionHeading
-            eyebrow="Open Positions"
-            title="Current Openings"
-            description="Browse our current openings below. Click a role to see full details and how to apply."
+            eyebrow="Company Careers"
+            title="Current Job Listings"
           />
 
           {jobs.length > 0 ? (
@@ -83,12 +82,10 @@ export default function CareersPage() {
           ) : (
             <div className="mt-14 rounded-2xl border border-navy-900/10 bg-navy-50 p-10 text-center sm:p-14">
               <h3 className="font-display text-xl font-semibold text-navy-950">
-                No Open Positions Right Now
+                No Individual Jobs Listed Right Now
               </h3>
               <p className="mx-auto mt-3 max-w-xl text-balance text-sm leading-relaxed text-navy-700 sm:text-base">
-                We don&rsquo;t have any open positions at the moment, but
-                we&rsquo;re always growing. Check back soon, or send us your
-                resume below and we&rsquo;ll keep it on file. You can also submit a <Link className="underline" href="/apply-for-dispatch">dispatcher application</Link> for future consideration.
+                Check back for new listings or submit a <Link className="underline" href="/apply-for-dispatch">dispatcher application</Link> for future consideration.
               </p>
             </div>
           )}

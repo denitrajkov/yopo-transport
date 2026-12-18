@@ -11,6 +11,11 @@ export function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [previousPathname, setPreviousPathname] = useState(pathname);
+  const onApplication = pathname === "/become-a-driver";
+  // Native fragment navigation also moves keyboard focus to the form.
+  const DriverLink = onApplication ? "a" : Link;
+  const driverHref = onApplication ? "#application" : "/become-a-driver";
+  const driverLabel = onApplication ? "Apply Now" : "Owner Operators";
 
   if (pathname !== previousPathname) {
     setPreviousPathname(pathname);
@@ -67,8 +72,8 @@ export function Navbar() {
           />
         </Link>
 
-        <div className="hidden items-center gap-10 lg:flex">
-          <ul className="flex items-center gap-8">
+        <div className="hidden items-center gap-5 lg:flex xl:gap-10">
+          <ul className="flex items-center gap-4 xl:gap-8">
             {navLinks.map((link) => {
               const isActive =
                 link.href === "/"
@@ -92,12 +97,12 @@ export function Navbar() {
             })}
           </ul>
           <div className="flex items-center gap-3">
-            <Link
-              href="/become-a-driver"
+            <DriverLink
+              href={driverHref}
               className="inline-flex items-center justify-center rounded-full bg-purple-500 px-6 py-2.5 text-sm font-semibold tracking-wide text-white transition-all duration-300 hover:bg-purple-600 hover:shadow-lg hover:shadow-purple-500/25"
             >
-              Become a Driver
-            </Link>
+              {driverLabel}
+            </DriverLink>
             <Link
               href="/apply-for-dispatch"
               className="inline-flex items-center justify-center rounded-full bg-white px-5 py-2.5 text-sm font-semibold tracking-wide text-navy-950 transition-all duration-300 hover:bg-purple-100 hover:shadow-lg hover:shadow-white/20"
@@ -107,6 +112,13 @@ export function Navbar() {
           </div>
         </div>
 
+        <DriverLink
+          href={driverHref}
+          onClick={() => setIsOpen(false)}
+          className="inline-flex min-h-11 items-center rounded-full bg-purple-500 px-4 text-sm font-semibold text-white hover:bg-purple-600 lg:hidden"
+        >
+          {driverLabel}
+        </DriverLink>
         <button
           type="button"
           onClick={() => setIsOpen((prev) => !prev)}
@@ -165,12 +177,6 @@ export function Navbar() {
                 </Link>
               );
             })}
-            <Link
-              href="/become-a-driver"
-              className="mt-3 inline-flex items-center justify-center rounded-full bg-purple-500 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-purple-400"
-            >
-              Become a Driver
-            </Link>
             <Link
               href="/apply-for-dispatch"
               className="mt-2 inline-flex items-center justify-center rounded-full bg-white px-6 py-3 text-sm font-semibold text-navy-950 transition-colors hover:bg-purple-100"

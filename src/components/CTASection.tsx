@@ -30,11 +30,11 @@ const content: Record<
     secondaryLabel: "Explore Services",
   },
   driver: {
-    title: "Ready to Drive With a Company That Has Your Back?",
+    title: "Looking for Owner Operator Opportunities?",
     description:
-      "Join a growing fleet built on consistent miles, respectful dispatch, and a team that treats drivers like professionals.",
+      "Have at least 2 years of driving experience? Apply online and ask recruiting about local, regional and OTR routes available in your area.",
     primaryHref: "/become-a-driver",
-    primaryLabel: "Become a Driver",
+    primaryLabel: "Apply as an Owner Operator",
     primaryVariant: "primary-white",
     secondaryHref: "/team",
     secondaryLabel: "Meet Our Team",

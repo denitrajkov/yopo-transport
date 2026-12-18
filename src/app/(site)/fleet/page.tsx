@@ -28,6 +28,12 @@ export default function Fleet() {
             <p>Match the legal name, address and phone on your carrier packet to the <a className="underline" href={siteConfig.fmcsa}>FMCSA snapshot for USDOT 2435654 and MC 675808</a>. Check current operating authority and request insurance documentation for your shipment.</p>
             <p><Link className="underline" href="/for-brokers">Broker resources</Link> &middot; <Link className="underline" href="/for-shippers">Shipper resources</Link></p>
             <Button href="/contact" variant="primary">Request a Quote</Button>
+            <p className="border-t border-navy-900/10 pt-5 text-sm text-navy-700">
+              Owner operator with at least 2 years of driving experience?{" "}
+              <Link className="font-semibold text-purple-700 underline" href="/become-a-driver">
+                Review route options and apply online
+              </Link>. Ask recruiting about equipment requirements for your preferred lanes.
+            </p>
           </div>
         </div>
       </section>

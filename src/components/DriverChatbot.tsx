@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { APPLY_URL, chatFaqs, matchFaq } from "@/lib/chatbot";
 import {
   COOKIE_CONSENT_EVENT,
@@ -13,12 +14,13 @@ type Message = { from: "bot" | "user"; text: string };
 type Mode = "menu" | "followup" | "lead" | "done";
 
 const GREETING =
-  "Hi! Looking to drive with Yopo Expedite? Pick a question below or type your own.";
+  "Hi! Interested in driving as an owner operator? Pick a question or type your own.";
 
 const NO_MATCH =
-  "Good question — let me pass it to one of our recruiters. Leave your name and phone number and they'll get back to you.";
+  "Leave your name and phone number to send that question to recruiting. Please keep license and other sensitive details out of chat.";
 
 export function DriverChatbot() {
+  const onApplication = usePathname() === APPLY_URL;
   const [open, setOpen] = useState(false);
   const [messages, setMessages] = useState<Message[]>([
     { from: "bot", text: GREETING },
@@ -121,7 +123,7 @@ export function DriverChatbot() {
 
       addMessages({
         from: "bot",
-        text: `Thanks, ${leadName.trim()}! A recruiter will contact you soon. You can also apply now to speed things up.`,
+        text: `Thanks, ${leadName.trim()}! Your question has been sent to recruiting. You can also apply as an owner operator below.`,
       });
       setLeadStatus("idle");
       setMode("done");
@@ -139,9 +141,14 @@ export function DriverChatbot() {
 
   if (cookieBannerOpen) return null;
 
+  // Keep the closed launcher in the form's right gutter on small screens.
+  const compact = onApplication && !open;
+
   return (
     // z-40 keeps the chat under the fixed Navbar (z-50) and its mobile menu.
-    <div className="fixed bottom-4 right-4 z-40 flex flex-col items-end sm:bottom-6 sm:right-6">
+    <div className={`fixed bottom-4 z-40 flex flex-col items-end sm:bottom-6 ${
+      compact ? "right-1 sm:right-3 xl:right-6" : "right-4 sm:right-6"
+    }`}>
       {open && (
         <div
           role="dialog"
@@ -154,7 +161,7 @@ export function DriverChatbot() {
             </div>
             <div className="min-w-0">
               <p className="text-sm font-semibold text-white">Yopo Driver Assistant</p>
-              <p className="text-xs text-purple-200">Usually replies instantly</p>
+              <p className="text-xs text-purple-200">Owner operator questions</p>
             </div>
             <button
               type="button"
@@ -181,7 +188,7 @@ export function DriverChatbot() {
             ))}
           </div>
 
-          <div className="space-y-2 border-t border-navy-900/10 px-4 py-3">
+          <div className="max-h-[55%] space-y-2 overflow-y-auto border-t border-navy-900/10 px-4 py-3">
             {mode === "menu" &&
               chatFaqs.map((faq) => (
                 <button key={faq.id} type="button" className={quickButton} onClick={() => askFaq(faq.id)}>
@@ -191,8 +198,8 @@ export function DriverChatbot() {
 
             {(mode === "followup" || mode === "done") && (
               <>
-                <Link href={APPLY_URL} className={primaryButton} onClick={() => setOpen(false)}>
-                  Apply now
+                <Link href={onApplication ? "#application" : APPLY_URL} className={primaryButton} onClick={() => setOpen(false)}>
+                  Apply as an Owner Operator
                 </Link>
                 <button type="button" className={quickButton} onClick={() => setMode("menu")}>
                   Ask another question
@@ -278,7 +285,9 @@ export function DriverChatbot() {
         onClick={() => setOpen((value) => !value)}
         aria-label={open ? "Close chat" : "Chat with us"}
         aria-expanded={open}
-        className="flex h-14 w-14 items-center justify-center rounded-full bg-purple-500 text-white shadow-[0_8px_24px_rgba(8,15,26,0.35)] transition-transform duration-200 hover:scale-105 hover:bg-purple-600"
+        className={`flex items-center justify-center rounded-full bg-purple-500 text-white shadow-[0_8px_24px_rgba(8,15,26,0.35)] transition-transform duration-200 hover:scale-105 hover:bg-purple-600 ${
+          compact ? "size-10 sm:size-12 xl:size-14" : "size-14"
+        }`}
       >
         {open ? <CloseIcon /> : <ChatIcon />}
       </button>

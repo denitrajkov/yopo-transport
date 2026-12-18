@@ -36,7 +36,7 @@ export const navLinks = [
 export const footerOnlyLinks = [
   { href: "/fleet", label: "Fleet & Safety" },
   { href: "/careers", label: "Careers" },
-  { href: "/become-a-driver", label: "Become a Driver" },
+  { href: "/become-a-driver", label: "Owner Operator Application" },
 ];
 
 export type Service = {

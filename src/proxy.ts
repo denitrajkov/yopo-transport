@@ -1,6 +1,22 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { isGone, legacyDestination } from "@/lib/legacyUrls";
 
+// Page-view tags can read the full browser URL. Application data belongs
+// only in the POST body. Keep public campaign labels and attribution IDs.
+function driverQuery(params: URLSearchParams) {
+  const clean = new URLSearchParams();
+  for (const [key, value] of params) {
+    if (key === "_rsc" || /^(gclid|gbraid|wbraid|fbclid|ttclid|msclkid|li_fat_id)$/.test(key)) {
+      if (/^[\w.~-]+$/.test(value)) clean.set(key, value);
+    } else if (/^utm_(source|medium|campaign|content|term|id|source_platform|creative_format|marketing_tactic)$/.test(key)) {
+      if (/^[\w. -]{1,100}$/.test(value) && !/\d{7}/.test(value.replace(/[. -]/g, ""))) {
+        clean.set(key, value);
+      }
+    }
+  }
+  return clean;
+}
+
 /**
  * SEO clean-up for URLs left over from the old WordPress site:
  *   1. WordPress junk / hacked spam pages → 410 Gone
@@ -28,14 +44,18 @@ export function proxy(request: NextRequest) {
   const scheme = request.headers.get("x-forwarded-proto")?.split(",")[0].trim() ?? request.nextUrl.protocol.slice(0, -1);
   const redirectHost = host === "yopoexpedite.com" ||
     (host === "www.yopoexpedite.com" && scheme === "http");
-  const destination = legacyDestination(path) ?? (path !== pathname || redirectHost ? path : null);
-  if (destination) {
+  const destination = legacyDestination(path) ?? path;
+  const permanent = destination !== pathname || redirectHost;
+  const driverPage = destination === "/become-a-driver" || destination === "/become-a-driver/thank-you";
+  const clean = driverPage && searchParams.size ? driverQuery(searchParams) : null;
+  const stripQuery = clean && clean.size !== searchParams.size;
+  if (permanent || stripQuery) {
     // Plain URL, not nextUrl.clone(): NextURL re-adds the original trailing
     // slash when formatting, which would redirect /contact/ to itself.
     const url = redirectHost ? new URL("https://www.yopoexpedite.com") : new URL(request.url);
-    url.search = request.nextUrl.search;
+    url.search = stripQuery ? clean.toString() : request.nextUrl.search;
     url.pathname = destination;
-    return NextResponse.redirect(url, 301);
+    return NextResponse.redirect(url, permanent ? 301 : 307);
   }
 
   return NextResponse.next();

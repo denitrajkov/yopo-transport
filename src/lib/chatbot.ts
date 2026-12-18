@@ -28,22 +28,22 @@ export const chatFaqs: ChatFaq[] = [
     id: "requirements",
     question: "What are the requirements?",
     answer:
-      "You need a valid Class A CDL, at least 2 years of experience, a 2020 or newer truck, and a good MVR.",
-    keywords: ["require", "requirement", "qualif", "cdl", "experience", "years", "year", "mvr", "record", "need to", "license", "2020", "newer", "how old"],
+      "Owner operators need at least 2 years of driving experience. The application requires a copy of your CDL. Ask recruiting about license class and equipment requirements for your routes.",
+    keywords: ["require", "requirement", "qualif", "cdl", "experience", "years", "year", "mvr", "record", "need to", "license", "newer", "how old"],
   },
   {
     id: "owner-operator",
     question: "Do you work with owner operators?",
     answer:
-      "Yes — we work with CDL-A owner operators only, so you'll need your own truck. Apply below and our recruiting team will walk you through how it works with Yopo.",
+      "Yes. The driver application is for owner operators with at least 2 years of driving experience. It isn’t a company driver application.",
     keywords: ["owner", "operator", "o/o", "own truck", "lease", "my truck", "authority", "company driver", "company job"],
   },
   {
     id: "home-time",
-    question: "How often will I be home?",
+    question: "What routes and schedules can I ask about?",
     answer:
-      "Tell the recruiter what schedule works for you and ask which routes fit your home time needs.",
-    keywords: ["home", "home time", "time off", "days off", "schedule", "weekend", "family"],
+      "Local, regional and over-the-road (OTR) opportunities depend on availability. Tell recruiting where you’re based and ask about schedules and home time for your preferred lanes.",
+    keywords: ["home", "home time", "time off", "days off", "schedule", "weekend", "family", "route", "local", "regional", "otr"],
   },
   {
     id: "equipment",
@@ -63,7 +63,7 @@ export const chatFaqs: ChatFaq[] = [
     id: "how-to-apply",
     question: "How do I apply?",
     answer:
-      "It takes about 2 minutes: fill out the short form and upload a photo of your CDL. Our recruiting team will contact you about next steps.",
+      "Use the owner operator application to share your contact details, date of birth and driving experience. Upload a readable photo or PDF of your CDL through the form.",
     keywords: ["apply", "application", "sign up", "join", "start", "hire", "hiring", "job"],
   },
 ];

@@ -6,10 +6,11 @@ import { COOKIE_CONSENT_EVENT, COOKIE_CONSENT_KEY } from "./CookieConsent";
 
 const GA_MEASUREMENT_ID = "G-WCEF3QM8K2";
 
-type Conversion = "quote_submit" | "contact_submit" | "driver_application_submit" |
-  "dispatch_application_submit" | "phone_click" | "email_click" | "quote_click";
+type AnalyticsEvent = "quote_submit" | "contact_submit" | "driver_application_submit" |
+  "dispatch_application_submit" | "phone_click" | "email_click" | "quote_click" |
+  "driver_apply_click" | "driver_form_start" | "driver_form_error";
 
-export function conversion(name: Conversion) {
+export function conversion(name: AnalyticsEvent) {
   try {
     if (localStorage.getItem(COOKIE_CONSENT_KEY) !== "accepted") return;
     const analytics = window as Window & { gtag?: (...args: unknown[]) => void };
@@ -52,7 +53,13 @@ export function GoogleAnalytics() {
       if (!link) return;
       if (link.protocol === "tel:") conversion("phone_click");
       else if (link.protocol === "mailto:") conversion("email_click");
-      else if (link.pathname === "/contact" && /quote/i.test(link.textContent)) conversion("quote_click");
+      else if (
+        link.origin === location.origin &&
+        link.pathname === "/become-a-driver" &&
+        (location.pathname !== link.pathname || link.hash === "#application")
+      ) {
+        conversion("driver_apply_click");
+      } else if (link.pathname === "/contact" && /quote/i.test(link.textContent)) conversion("quote_click");
     }
     document.addEventListener("click", click, true);
     return () => document.removeEventListener("click", click, true);
