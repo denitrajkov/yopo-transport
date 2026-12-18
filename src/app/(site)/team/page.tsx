@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMetadata, PageSchema } from "@/lib/seo";
 import Image from "next/image";
 import { SectionHeading } from "@/components/SectionHeading";
 import { TeamCard } from "@/components/TeamCard";
@@ -7,48 +7,23 @@ import { teamDepartments, teamMembers } from "@/lib/data";
 
 const pageTitle = "Our Team | Yopo Expedite Trucking";
 const pageDescription =
-  "Meet the dispatchers, safety staff, and drivers behind Yopo Expedite — the Chicago-area team that moves your freight safely and on time, every time.";
+  "Meet the dispatchers, safety staff, and drivers behind Yopo Expedite — the Chicago-area team that coordinates your freight from pickup to delivery.";
 
-export const metadata: Metadata = {
-  title: { absolute: pageTitle },
-  description: pageDescription,
-  alternates: {
-    canonical: "/team",
-  },
-  openGraph: {
-    title: pageTitle,
-    description: pageDescription,
-    url: "/team",
-    siteName: "Yopo Expedite",
-    locale: "en_US",
-    type: "website",
-    images: [
-      {
-        url: "https://images.unsplash.com/photo-1774116196662-a9e1e4fa1612?q=80&w=2200&auto=format&fit=crop",
-        alt: "Freight truck silhouetted against mountains at dusk",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: pageTitle,
-    description: pageDescription,
-    images: [
-      "https://images.unsplash.com/photo-1774116196662-a9e1e4fa1612?q=80&w=2200&auto=format&fit=crop",
-    ],
-  },
-};
+export const metadata = pageMetadata("/team", pageTitle, pageDescription,
+  "https://images.unsplash.com/photo-1774116196662-a9e1e4fa1612?q=80&w=2200&auto=format&fit=crop", "Freight truck silhouetted against mountains at dusk");
 
 export default function TeamPage() {
   return (
     <>
+      <PageSchema path="/team" name={pageTitle.split(" | ")[0]} />
       <section className="relative flex min-h-[50vh] items-end overflow-hidden bg-navy-950 pb-16 pt-32">
         <div className="absolute inset-0">
           <Image
             src="https://images.unsplash.com/photo-1774116196662-a9e1e4fa1612?q=80&w=2200&auto=format&fit=crop"
             alt="Freight truck silhouetted against mountains at dusk"
             fill
-            priority
+            loading="eager"
+            fetchPriority="high"
             sizes="100vw"
             className="object-cover"
           />

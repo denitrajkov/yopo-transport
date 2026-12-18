@@ -21,7 +21,7 @@ export const chatFaqs: ChatFaq[] = [
     id: "pay",
     question: "How much do you pay?",
     answer:
-      "Owner operators keep 88% of the gross. A recruiter can walk you through settlements and the rest of the details — apply below or call us.",
+      "Ask our recruiter about current owner operator rates, deductions and settlement schedules.",
     keywords: ["pay", "paid", "money", "salary", "cpm", "per mile", "percent", "%", "gross", "settlement", "rate", "earn", "weekly"],
   },
   {
@@ -42,14 +42,14 @@ export const chatFaqs: ChatFaq[] = [
     id: "home-time",
     question: "How often will I be home?",
     answer:
-      "You're home on weekends. We plan routes ahead so you know what's coming — tell the recruiter what schedule works for you.",
+      "Tell the recruiter what schedule works for you and ask which routes fit your home time needs.",
     keywords: ["home", "home time", "time off", "days off", "schedule", "weekend", "family"],
   },
   {
     id: "equipment",
     question: "What equipment do you run?",
     answer:
-      "We run 53' dry vans. If you don't have a trailer, you can rent a brand-new 53' dry van from us — a recruiter will go over the details.",
+      "We run 53-foot dry vans. Ask recruiting about equipment requirements and trailer availability.",
     keywords: ["trailer", "equipment", "dry van", "van", "53", "rent", "reefer", "flatbed", "truck", "freightliner", "volvo"],
   },
   {

@@ -1,3 +1,4 @@
+import { pageMetadata, PageSchema } from "@/lib/seo";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -21,19 +22,8 @@ export async function generateMetadata({
   const job = getJobBySlug(slug);
   if (!job) return {};
 
-  return {
-    title: job.title,
-    description: job.summary,
-    alternates: {
-      canonical: `/careers/${job.slug}`,
-    },
-    openGraph: {
-      title: `${job.title} | Careers at ${siteConfig.name}`,
-      description: job.summary,
-      type: "article",
-      url: `/careers/${job.slug}`,
-    },
-  };
+  return pageMetadata("/careers/" + slug, job.title + " | Yopo Expedite",
+    job.summary);
 }
 
 export default async function JobPage({ params }: JobPageProps) {
@@ -48,22 +38,9 @@ export default async function JobPage({ params }: JobPageProps) {
     `Application: ${job.title}`
   )}`;
 
-  const breadcrumbJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: siteConfig.siteUrl },
-      { "@type": "ListItem", position: 2, name: "Careers", item: `${siteConfig.siteUrl}/careers` },
-      { "@type": "ListItem", position: 3, name: job.title, item: `${siteConfig.siteUrl}/careers/${job.slug}` },
-    ],
-  };
-
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
-      />
+      <PageSchema path={"/careers/" + slug} name={job.title} />
       <section className="bg-navy-50 pb-14 pt-32 sm:pt-36">
         <div className="container-page">
           <nav aria-label="Breadcrumb" className="text-xs text-navy-500">
@@ -104,7 +81,7 @@ export default async function JobPage({ params }: JobPageProps) {
           <div className="mt-8">
             <a
               href={applyHref}
-              className="inline-flex items-center justify-center gap-2 rounded-full bg-purple-500 px-7 py-3.5 text-sm font-semibold tracking-wide text-navy-950 transition-all duration-300 hover:bg-purple-400 hover:shadow-lg hover:shadow-purple-500/25"
+              className="inline-flex items-center justify-center gap-2 rounded-full bg-purple-500 px-7 py-3.5 text-sm font-semibold tracking-wide text-white transition-all duration-300 hover:bg-purple-600 hover:shadow-lg hover:shadow-purple-500/25"
             >
               Apply Now
             </a>
@@ -169,7 +146,7 @@ export default async function JobPage({ params }: JobPageProps) {
               </p>
               <a
                 href={applyHref}
-                className="mt-7 inline-flex items-center justify-center gap-2 rounded-full bg-purple-500 px-7 py-3.5 text-sm font-semibold tracking-wide text-navy-950 transition-all duration-300 hover:bg-purple-400 hover:shadow-lg hover:shadow-purple-500/25"
+                className="mt-7 inline-flex items-center justify-center gap-2 rounded-full bg-purple-500 px-7 py-3.5 text-sm font-semibold tracking-wide text-white transition-all duration-300 hover:bg-purple-600 hover:shadow-lg hover:shadow-purple-500/25"
               >
                 Apply Now
               </a>

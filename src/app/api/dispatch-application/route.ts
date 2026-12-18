@@ -2,8 +2,6 @@ import { NextResponse } from "next/server";
 import { Resend } from "resend";
 import { getClientIp, isRateLimited } from "@/lib/rateLimit";
 
-const resend = new Resend(process.env.RESEND_API_KEY);
-
 const MAX_CV_BYTES = 4 * 1024 * 1024;
 const ALLOWED_CV_EXTENSIONS = [".pdf", ".doc", ".docx"];
 
@@ -67,6 +65,7 @@ export async function POST(request: Request) {
       attachments.push({ filename: cv.name, content: buffer });
     }
 
+    const resend = new Resend(process.env.RESEND_API_KEY);
     const { error } = await resend.emails.send({
       from: "Yopo Expedite <applications@yopoexpedite.com>",
       to: "safety@yopoexpedite.com",

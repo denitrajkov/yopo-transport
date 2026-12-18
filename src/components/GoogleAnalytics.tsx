@@ -6,6 +6,19 @@ import { COOKIE_CONSENT_EVENT, COOKIE_CONSENT_KEY } from "./CookieConsent";
 
 const GA_MEASUREMENT_ID = "G-WCEF3QM8K2";
 
+type Conversion = "quote_submit" | "contact_submit" | "driver_application_submit" |
+  "dispatch_application_submit" | "phone_click" | "email_click" | "quote_click";
+
+export function conversion(name: Conversion) {
+  try {
+    if (localStorage.getItem(COOKIE_CONSENT_KEY) !== "accepted") return;
+    const analytics = window as Window & { gtag?: (...args: unknown[]) => void };
+    analytics.gtag?.("event", name, { page_location: location.origin + location.pathname });
+  } catch {
+    // Tracking must never interrupt form completion.
+  }
+}
+
 export function GoogleAnalytics() {
   const [enabled, setEnabled] = useState(false);
 
@@ -31,6 +44,20 @@ export function GoogleAnalytics() {
       window.removeEventListener(COOKIE_CONSENT_EVENT, handleConsentChange);
   }, []);
 
+  useEffect(() => {
+    Object.assign(window, { ["ga-disable-" + GA_MEASUREMENT_ID]: !enabled });
+    if (!enabled) return;
+    function click(event: MouseEvent) {
+      const link = event.target instanceof Element ? event.target.closest("a") : null;
+      if (!link) return;
+      if (link.protocol === "tel:") conversion("phone_click");
+      else if (link.protocol === "mailto:") conversion("email_click");
+      else if (link.pathname === "/contact" && /quote/i.test(link.textContent)) conversion("quote_click");
+    }
+    document.addEventListener("click", click, true);
+    return () => document.removeEventListener("click", click, true);
+  }, [enabled]);
+
   if (!enabled) return null;
 
   return (
@@ -44,7 +71,7 @@ export function GoogleAnalytics() {
           window.dataLayer = window.dataLayer || [];
           function gtag(){dataLayer.push(arguments);}
           gtag('js', new Date());
-          gtag('config', '${GA_MEASUREMENT_ID}');
+          gtag('config', '${GA_MEASUREMENT_ID}', {allow_google_signals: false});
         `}
       </Script>
     </>

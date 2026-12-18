@@ -1,20 +1,16 @@
-import type { Metadata } from "next";
+import { pageMetadata, PageSchema } from "@/lib/seo";
 import { siteConfig } from "@/lib/data";
 
-export const metadata: Metadata = {
-  title: "Privacy Policy",
-  description:
-    "Learn how Yopo Expedite collects, uses, and protects the personal information you share with us.",
-  alternates: {
-    canonical: "/privacy-policy",
-  },
-};
+const pageTitle = "Privacy Policy | Yopo Expedite";
+const pageDescription = "Learn how Yopo Expedite collects, uses, and protects the personal information you share with us.";
+export const metadata = pageMetadata("/privacy-policy", pageTitle, pageDescription);
 
 const lastUpdated = "December 3, 2026";
 
 export default function PrivacyPolicyPage() {
   return (
     <>
+      <PageSchema path="/privacy-policy" name={pageTitle.split(" | ")[0]} />
       <section className="bg-navy-50 pb-16 pt-32 sm:pb-20 sm:pt-36">
         <div className="container-page max-w-3xl">
           <span className="mb-4 inline-block text-xs font-semibold uppercase tracking-[0.25em] text-purple-600">

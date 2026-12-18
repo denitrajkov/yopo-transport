@@ -16,7 +16,7 @@ const iconProps = {
 
 const badges: Badge[] = [
   {
-    label: "Fully Insured Carrier Network",
+    label: "USDOT 2435654",
     icon: (
       <svg {...iconProps}>
         <path

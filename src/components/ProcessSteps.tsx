@@ -8,7 +8,7 @@ export function ProcessSteps() {
           key={item.step}
           className="group relative rounded-2xl border border-purple-500/40 bg-white p-7 shadow-sm transition-all duration-500 hover:-translate-y-1.5 hover:border-purple-500/70 hover:shadow-xl hover:shadow-navy-900/10"
         >
-          <span className="font-display text-4xl font-semibold text-purple-600/40 transition-colors duration-500 group-hover:text-purple-600/70">
+          <span className="font-display text-4xl font-semibold text-purple-600/75 transition-colors duration-500 group-hover:text-purple-600">
             {item.step}
           </span>
           <h3 className="font-display mt-4 text-lg font-semibold text-navy-950">

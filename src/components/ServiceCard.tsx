@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Service } from "@/lib/data";
 
-export function ServiceCard({ service }: { service: Service }) {
+export function ServiceCard({ service, heading: Heading = "h3" }: { service: Service; heading?: "h2" | "h3" }) {
   return (
     <article
       id={service.slug}
@@ -11,7 +11,7 @@ export function ServiceCard({ service }: { service: Service }) {
       <div className="relative h-56 w-full overflow-hidden">
         <Image
           src={service.image}
-          alt={service.name}
+          alt=""
           fill
           sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
           className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
@@ -20,9 +20,9 @@ export function ServiceCard({ service }: { service: Service }) {
       </div>
 
       <div className="flex flex-1 flex-col p-6 sm:p-7">
-        <h3 className="font-display text-xl font-semibold text-navy-950">
-          {service.name}
-        </h3>
+        <Heading className="font-display text-xl font-semibold text-navy-950">
+          <Link className="hover:underline" href={"/services/" + service.slug}>{service.name}</Link>
+        </Heading>
         <p className="mt-3 flex-1 text-sm leading-relaxed text-navy-700">
           {service.shortDescription}
         </p>

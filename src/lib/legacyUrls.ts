@@ -1,7 +1,7 @@
 /**
  * Old WordPress URLs that Google still crawls.
  *
- * Shared by next.config.ts (301 redirects) and src/proxy.ts (410 Gone and
+ * Used by src/proxy.ts (410 Gone and
  * trailing-slash handling). Paths are written without a trailing slash.
  */
 

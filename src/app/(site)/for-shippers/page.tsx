@@ -1,44 +1,19 @@
-import type { Metadata } from "next";
+import { pageMetadata, PageSchema } from "@/lib/seo";
+import Link from "next/link";
 import Image from "next/image";
 import type { ReactNode } from "react";
 import { Button } from "@/components/Button";
 import { SectionHeading } from "@/components/SectionHeading";
 import { ProcessSteps } from "@/components/ProcessSteps";
-import { TestimonialsCarousel } from "@/components/TestimonialsCarousel";
 import { CTASection } from "@/components/CTASection";
-import { services, testimonials } from "@/lib/data";
+import { services } from "@/lib/data";
 
 const pageTitle = "Reliable Freight Carrier for Shippers | Yopo Expedite";
 const pageDescription =
   "Ship with a carrier you can trust. Yopo Expedite offers dependable capacity, real-time updates, and safe freight transportation from the Chicago area nationwide.";
 
-export const metadata: Metadata = {
-  title: { absolute: pageTitle },
-  description: pageDescription,
-  alternates: {
-    canonical: "/for-shippers",
-  },
-  openGraph: {
-    title: pageTitle,
-    description: pageDescription,
-    url: "/for-shippers",
-    siteName: "Yopo Expedite",
-    locale: "en_US",
-    type: "website",
-    images: [
-      {
-        url: "/images/truck-shipers.png",
-        alt: "Warehouse racking staged with freight ready for shipment",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: pageTitle,
-    description: pageDescription,
-    images: ["/images/truck-shipers.png"],
-  },
-};
+export const metadata = pageMetadata("/for-shippers", pageTitle, pageDescription,
+  "/images/truck-shipers.png", "Warehouse racking staged with freight ready for shipment");
 
 const iconProps = {
   className: "h-6 w-6",
@@ -144,13 +119,15 @@ export default function ForShippersPage() {
 
   return (
     <>
+      <PageSchema path="/for-shippers" name={pageTitle.split(" | ")[0]} />
       <section className="relative flex min-h-[70vh] items-end overflow-hidden bg-navy-950 pb-16 pt-32">
         <div className="absolute inset-0">
           <Image
             src="/images/truck-shipers.png"
             alt="Warehouse racking staged with freight ready for shipment"
             fill
-            priority
+            loading="eager"
+            fetchPriority="high"
             sizes="100vw"
             className="object-cover object-[center_60%]"
           />
@@ -224,7 +201,7 @@ export default function ForShippersPage() {
                 className="group rounded-2xl border border-purple-500/40 bg-white p-6 transition-all duration-500 hover:-translate-y-1 hover:border-purple-500/70 hover:shadow-xl hover:shadow-navy-900/10"
               >
                 <h3 className="font-display text-lg font-semibold text-navy-950 transition-colors duration-500 group-hover:text-purple-600">
-                  {service.name}
+                  <Link href={"/services/" + service.slug}>{service.name}</Link>
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed text-navy-700">
                   {service.shortDescription}
@@ -254,24 +231,6 @@ export default function ForShippersPage() {
         </div>
       </section>
 
-      {/* Testimonials */}
-      <section className="bg-navy-950 py-24 sm:py-28">
-        <div className="container-page">
-          <SectionHeading
-            eyebrow="Client Feedback"
-            title="What Shippers Say"
-            align="center"
-            tone="light"
-          />
-          <p className="mx-auto mt-3 max-w-xl text-balance text-center text-xs text-navy-400">
-            Sample testimonials shown for layout purposes — replace with real,
-            permissioned client feedback.
-          </p>
-          <div className="mt-14">
-            <TestimonialsCarousel testimonials={testimonials} />
-          </div>
-        </div>
-      </section>
 
       <CTASection />
     </>

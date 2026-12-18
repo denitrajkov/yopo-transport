@@ -1,3 +1,4 @@
+import { pageMetadata, PageSchema } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
 import { Button } from "@/components/Button";
@@ -5,43 +6,49 @@ import { SectionHeading } from "@/components/SectionHeading";
 import { ServiceCard } from "@/components/ServiceCard";
 import { StatsSection } from "@/components/StatsSection";
 import { ProcessSteps } from "@/components/ProcessSteps";
-import { TestimonialsCarousel } from "@/components/TestimonialsCarousel";
 import { CTASection } from "@/components/CTASection";
 import { WhyChooseUs } from "@/components/WhyChooseUs";
 import { TrustStrip } from "@/components/TrustStrip";
-import { services, testimonials } from "@/lib/data";
+import { services } from "@/lib/data";
+
+const pageTitle = "Chicago Trucking & Freight Company | Yopo Expedite";
+const pageDescription = "Yopo Expedite is a Chicago-area trucking company providing nationwide freight transportation, FTL and LTL shipping, and 24/7 dispatch. Request a quote.";
+export const metadata = pageMetadata("/", pageTitle, pageDescription);
 
 export default function HomePage() {
-  const featuredServices = services.slice(0, 6);
+  const featuredServices = services.slice(0, 3);
 
   return (
     <>
+      <PageSchema path="/" name={pageTitle.split(" | ")[0]} />
       {/* Hero */}
       <section className="relative flex min-h-[92vh] items-center overflow-hidden bg-navy-950">
         <div className="absolute inset-0">
-          <video
-            src="/videos/video-truck.mp4"
+          <link rel="preload" as="image" href="/videos/video-truck-poster.jpg" fetchPriority="high" />
+          <video aria-hidden="true"
             poster="/videos/video-truck-poster.jpg"
             autoPlay
             muted
             loop
             playsInline
             className="h-full w-full object-cover"
-          />
+          >
+            <source media="(prefers-reduced-motion: no-preference)" src="/videos/video-truck.mp4" type="video/mp4" />
+          </video>
           <div className="absolute inset-0 bg-gradient-to-r from-navy-950/80 via-navy-950/60 to-navy-950/25" />
           <div className="absolute inset-0 bg-gradient-to-t from-navy-950 via-transparent to-navy-950/40" />
         </div>
 
-        <div className="container-page relative pt-24">
+        <div className="container-page relative pt-28 pb-12">
           <div className="max-w-2xl animate-fade-up">
             <span className="mb-6 inline-block text-xs font-semibold uppercase tracking-[0.25em] text-purple-300">
-              Premium Freight &amp; Logistics
+              Freight Moved With Precision
             </span>
             <h1 className="font-display text-balance text-4xl font-semibold leading-[1.1] text-white sm:text-5xl lg:text-6xl">
-              Freight Moved With Precision, Across the Country
+              Chicago Trucking Company Providing Nationwide Freight Transportation
             </h1>
             <p className="mt-6 max-w-xl text-balance text-base leading-relaxed text-navy-100/85 sm:text-lg">
-              Based in the Chicago area, Yopo Expedite delivers dependable
+              Based in Markham, Illinois, Yopo Expedite delivers dependable
               freight transportation and logistics solutions for businesses
               that need their shipments handled with care, communicated
               clearly, and delivered on schedule.
@@ -252,24 +259,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Testimonials */}
-      <section className="bg-navy-950 py-24 sm:py-28">
-        <div className="container-page">
-          <SectionHeading
-            eyebrow="Client Feedback"
-            title="What Our Clients Say"
-            align="center"
-            tone="light"
-          />
-          <p className="mx-auto mt-3 max-w-xl text-balance text-center text-xs text-navy-400">
-            Sample testimonials shown for layout purposes — replace with real,
-            permissioned client feedback.
-          </p>
-          <div className="mt-14">
-            <TestimonialsCarousel testimonials={testimonials} />
-          </div>
-        </div>
-      </section>
 
       <CTASection variant="driver" />
     </>

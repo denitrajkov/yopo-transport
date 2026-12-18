@@ -1,3 +1,4 @@
+import { pageMetadata, PageSchema, JsonLd, organization } from "@/lib/seo";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -30,29 +31,8 @@ export async function generateMetadata({
   const post = getPostBySlug(slug);
   if (!post) return {};
 
-  return {
-    title: post.title,
-    description: post.metaDescription,
-    keywords: post.keywords,
-    alternates: {
-      canonical: `/blog/${post.slug}`,
-    },
-    openGraph: {
-      title: post.title,
-      description: post.metaDescription,
-      type: "article",
-      publishedTime: post.date,
-      authors: [post.author],
-      url: `/blog/${post.slug}`,
-      images: [{ url: post.image }],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: post.title,
-      description: post.metaDescription,
-      images: [post.image],
-    },
-  };
+  return pageMetadata("/blog/" + slug, post.title + " | Yopo Expedite",
+    post.metaDescription, post.image, post.imageAlt, post.date);
 }
 
 export default async function BlogPostPage({ params }: BlogPostPageProps) {
@@ -72,14 +52,15 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
     headline: post.title,
     description: post.metaDescription,
     datePublished: post.date,
-    dateModified: post.date,
+    "@id": postUrl + "#article",
     author: {
       "@type": "Organization",
       name: post.author,
     },
     publisher: {
+      "@id": organization,
       "@type": "Organization",
-      name: siteConfig.name,
+      name: "Yopo Expedite Inc.",
       logo: {
         "@type": "ImageObject",
         url: `${siteConfig.siteUrl}/images/yopo-logo.png`,
@@ -92,26 +73,10 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
     },
   };
 
-  const breadcrumbJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: siteConfig.siteUrl },
-      { "@type": "ListItem", position: 2, name: "Blog", item: `${siteConfig.siteUrl}/blog` },
-      { "@type": "ListItem", position: 3, name: post.title, item: postUrl },
-    ],
-  };
-
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(blogPostingJsonLd) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
-      />
+      <PageSchema path={"/blog/" + slug} name={post.title} />
+      <JsonLd data={blogPostingJsonLd} />
       <section className="bg-navy-50 pb-14 pt-32 sm:pt-36">
         <div className="container-page">
           <nav aria-label="Breadcrumb" className="text-xs text-navy-500">
@@ -144,7 +109,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
           <div className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-navy-600">
             <span>{post.author}</span>
             <span aria-hidden>&middot;</span>
-            <span>{formatBlogDate(post.date)}</span>
+            <time dateTime={post.date}>{formatBlogDate(post.date)}</time>
             <span aria-hidden>&middot;</span>
             <span>{post.readingTime}</span>
           </div>
@@ -157,7 +122,9 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
             src={post.image}
             alt={post.imageAlt}
             fill
-            priority
+            loading="eager"
+            fetchPriority="high"
+            quality={65}
             sizes="(min-width: 1024px) 1024px, 100vw"
             className="object-cover"
           />
@@ -168,6 +135,11 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
         <div className="container-page">
           <div className="mx-auto max-w-3xl">
             <BlogArticle content={post.content} />
+            <p className="mt-8 text-navy-800">
+              {["Safety", "Maintenance", "Fleet Management"].includes(post.category) ?
+                <Link className="underline" href="/fleet">Review our equipment and carrier safety information</Link> :
+                <Link className="underline" href="/services/freight-transportation">Plan a nationwide freight shipment</Link>}
+            </p>
           </div>
 
           <div className="mx-auto mt-16 max-w-3xl">

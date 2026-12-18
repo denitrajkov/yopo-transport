@@ -2,8 +2,6 @@ import { NextResponse } from "next/server";
 import { Resend } from "resend";
 import { getClientIp, isRateLimited } from "@/lib/rateLimit";
 
-const resend = new Resend(process.env.RESEND_API_KEY);
-
 function escapeHtml(value: FormDataEntryValue | null) {
   return String(value ?? "").replace(
     /[&<>"']/g,
@@ -52,6 +50,7 @@ export async function POST(request: Request) {
       attachments.push({ filename: cdl.name, content: buffer });
     }
 
+    const resend = new Resend(process.env.RESEND_API_KEY);
     const { error } = await resend.emails.send({
       from: "Yopo Expedite <applications@yopoexpedite.com>",
       to: "safety@yopoexpedite.com",

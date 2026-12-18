@@ -1,5 +1,7 @@
 "use client";
 
+import { conversion } from "./GoogleAnalytics";
+
 import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { serviceOptions } from "@/lib/data";
@@ -7,7 +9,7 @@ import { serviceOptions } from "@/lib/data";
 type Status = "idle" | "submitting" | "error";
 
 const inputStyles =
-  "w-full rounded-lg border border-navy-900/15 bg-white px-4 py-3 text-sm text-navy-950 placeholder:text-navy-400 transition-colors duration-200 focus:border-purple-500 focus:outline-none focus:ring-2 focus:ring-purple-500/30";
+  "w-full rounded-lg border border-navy-900/15 bg-white px-4 py-3 text-sm text-navy-950 placeholder:text-navy-500 transition-colors duration-200 focus:border-purple-500 focus:outline-none focus:ring-2 focus:ring-purple-500/30";
 
 const labelStyles = "mb-1.5 block text-sm font-medium text-navy-900";
 
@@ -29,7 +31,11 @@ export function ContactForm() {
       });
       const result = await response.json();
 
-      if (result.success) {
+      if (response.ok && result.success) {
+        if (!String(formData.get("website") ?? "").trim()) {
+          conversion(formData.get("service") || formData.get("pickupLocation") || formData.get("deliveryLocation")
+            ? "quote_submit" : "contact_submit");
+        }
         form.reset();
         router.push("/contact/thank-you");
       } else {
@@ -47,7 +53,7 @@ export function ContactForm() {
         name="website"
         tabIndex={-1}
         autoComplete="off"
-        className="absolute left-[-9999px] h-0 w-0 opacity-0"
+        aria-label="Leave blank" className="absolute left-[-9999px] h-0 w-0 opacity-0"
         aria-hidden="true"
       />
       <div className="grid gap-6 sm:grid-cols-2">
@@ -175,7 +181,7 @@ export function ContactForm() {
       <button
         type="submit"
         disabled={status === "submitting"}
-        className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-purple-500 px-7 py-3.5 text-sm font-semibold tracking-wide text-navy-950 transition-all duration-300 hover:bg-purple-400 hover:shadow-lg hover:shadow-purple-500/25 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
+        className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-purple-500 px-7 py-3.5 text-sm font-semibold tracking-wide text-white transition-all duration-300 hover:bg-purple-600 hover:shadow-lg hover:shadow-purple-500/25 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
       >
         {status === "submitting" ? "Sending..." : "Submit Request"}
       </button>

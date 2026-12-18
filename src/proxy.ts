@@ -24,11 +24,16 @@ export function proxy(request: NextRequest) {
     });
   }
 
-  const destination = legacyDestination(path) ?? (path !== pathname ? path : null);
+  const host = request.headers.get("host")?.split(":")[0].toLowerCase();
+  const scheme = request.headers.get("x-forwarded-proto")?.split(",")[0].trim() ?? request.nextUrl.protocol.slice(0, -1);
+  const redirectHost = host === "yopoexpedite.com" ||
+    (host === "www.yopoexpedite.com" && scheme === "http");
+  const destination = legacyDestination(path) ?? (path !== pathname || redirectHost ? path : null);
   if (destination) {
     // Plain URL, not nextUrl.clone(): NextURL re-adds the original trailing
     // slash when formatting, which would redirect /contact/ to itself.
-    const url = new URL(request.url);
+    const url = redirectHost ? new URL("https://www.yopoexpedite.com") : new URL(request.url);
+    url.search = request.nextUrl.search;
     url.pathname = destination;
     return NextResponse.redirect(url, 301);
   }
@@ -37,16 +42,5 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: [
-    // Every page path, except: Next internals, Vercel analytics, API routes,
-    // sitemap/robots, the thank-you pages, and any file with an extension
-    // (images, video, icons, JS, CSS…).
-    "/((?!_next/|_vercel/|api/|sitemap\\.xml|robots\\.txt|contact/thank-you|become-a-driver/thank-you|.*\\.[a-zA-Z0-9]+$).*)",
-    // WordPress files do have extensions, so match them explicitly to send 410.
-    "/wp-admin/:path*",
-    "/wp-includes/:path*",
-    "/wp-content/:path*",
-    "/:file(wp-.*\\.php)",
-    "/xmlrpc.php",
-  ],
+  matcher: ["/((?!_next/|_vercel/|api/).*)"],
 };

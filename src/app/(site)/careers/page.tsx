@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMetadata, PageSchema } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
 import { SectionHeading } from "@/components/SectionHeading";
@@ -10,48 +10,23 @@ const pageTitle = "Trucking Careers in Chicago, IL | Yopo Expedite";
 const pageDescription =
   "Explore driver, dispatch, and office careers at Yopo Expedite in Markham, IL. Join a growing Chicago-area transportation company built on trust and safety.";
 
-export const metadata: Metadata = {
-  title: { absolute: pageTitle },
-  description: pageDescription,
-  alternates: {
-    canonical: "/careers",
-  },
-  openGraph: {
-    title: pageTitle,
-    description: pageDescription,
-    url: "/careers",
-    siteName: "Yopo Expedite",
-    locale: "en_US",
-    type: "website",
-    images: [
-      {
-        url: "https://images.unsplash.com/photo-1666173114990-3b1a531ef82f?q=80&w=2200&auto=format&fit=crop",
-        alt: "Fleet of trucks lined up in a company lot",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: pageTitle,
-    description: pageDescription,
-    images: [
-      "https://images.unsplash.com/photo-1666173114990-3b1a531ef82f?q=80&w=2200&auto=format&fit=crop",
-    ],
-  },
-};
+export const metadata = pageMetadata("/careers", pageTitle, pageDescription,
+  "https://images.unsplash.com/photo-1666173114990-3b1a531ef82f?q=80&w=2200&auto=format&fit=crop", "Fleet of trucks lined up in a company lot");
 
 export default function CareersPage() {
   const jobs = getAllJobs();
 
   return (
     <>
+      <PageSchema path="/careers" name={pageTitle.split(" | ")[0]} />
       <section className="relative flex min-h-[50vh] items-end overflow-hidden bg-navy-950 pb-16 pt-32">
         <div className="absolute inset-0">
           <Image
             src="https://images.unsplash.com/photo-1666173114990-3b1a531ef82f?q=80&w=2200&auto=format&fit=crop"
             alt="Fleet of trucks lined up in a company lot"
             fill
-            priority
+            loading="eager"
+            fetchPriority="high"
             sizes="100vw"
             className="object-cover"
           />
@@ -84,7 +59,7 @@ export default function CareersPage() {
           </div>
           <Link
             href="/become-a-driver"
-            className="inline-flex shrink-0 items-center justify-center rounded-full bg-purple-500 px-7 py-3.5 text-sm font-semibold tracking-wide text-navy-950 transition-all duration-300 hover:bg-purple-400 hover:shadow-lg hover:shadow-purple-500/25"
+            className="inline-flex shrink-0 items-center justify-center rounded-full bg-purple-500 px-7 py-3.5 text-sm font-semibold tracking-wide text-white transition-all duration-300 hover:bg-purple-600 hover:shadow-lg hover:shadow-purple-500/25"
           >
             Become a Driver
           </Link>
@@ -113,7 +88,7 @@ export default function CareersPage() {
               <p className="mx-auto mt-3 max-w-xl text-balance text-sm leading-relaxed text-navy-700 sm:text-base">
                 We don&rsquo;t have any open positions at the moment, but
                 we&rsquo;re always growing. Check back soon, or send us your
-                resume below and we&rsquo;ll keep it on file.
+                resume below and we&rsquo;ll keep it on file. You can also submit a <Link className="underline" href="/apply-for-dispatch">dispatcher application</Link> for future consideration.
               </p>
             </div>
           )}

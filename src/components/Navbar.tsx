@@ -25,8 +25,16 @@ export function Navbar() {
   }, []);
 
   useEffect(() => {
+    function close(event: KeyboardEvent) {
+      if (event.key === "Escape" && isOpen) {
+        setIsOpen(false);
+        document.querySelector<HTMLButtonElement>('[aria-controls="mobile-menu"]')?.focus();
+      }
+    }
+    window.addEventListener("keydown", close);
     document.body.style.overflow = isOpen ? "hidden" : "";
     return () => {
+      window.removeEventListener("keydown", close);
       document.body.style.overflow = "";
     };
   }, [isOpen]);
@@ -34,7 +42,7 @@ export function Navbar() {
   // Pages without a dark hero start on a light background, so the
   // transparent navbar (white text) would be unreadable there.
   const hasNoHero =
-    pathname === "/become-a-driver" || pathname.startsWith("/apply-for-dispatch");
+    pathname.startsWith("/become-a-driver") || pathname.startsWith("/blog/") || pathname.startsWith("/careers/") || pathname.endsWith("/thank-you") || pathname === "/privacy-policy" || pathname.startsWith("/apply-for-dispatch");
 
   return (
     <header
@@ -54,7 +62,7 @@ export function Navbar() {
             alt="Yopo Expedite"
             width={140}
             height={140}
-            priority
+            loading="eager"
             className="h-16 w-16 rounded-lg"
           />
         </Link>
@@ -86,7 +94,7 @@ export function Navbar() {
           <div className="flex items-center gap-3">
             <Link
               href="/become-a-driver"
-              className="inline-flex items-center justify-center rounded-full bg-purple-500 px-6 py-2.5 text-sm font-semibold tracking-wide text-white transition-all duration-300 hover:bg-purple-400 hover:shadow-lg hover:shadow-purple-500/25"
+              className="inline-flex items-center justify-center rounded-full bg-purple-500 px-6 py-2.5 text-sm font-semibold tracking-wide text-white transition-all duration-300 hover:bg-purple-600 hover:shadow-lg hover:shadow-purple-500/25"
             >
               Become a Driver
             </Link>
@@ -130,11 +138,12 @@ export function Navbar() {
 
       <div
         id="mobile-menu"
+        inert={!isOpen}
         className={`grid overflow-hidden transition-[grid-template-rows] duration-300 ease-out lg:hidden ${
           isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
         }`}
       >
-        <div className="overflow-hidden">
+        <div className="max-h-[80dvh] overflow-y-auto">
           <div className="container-page flex flex-col gap-1 border-t border-white/10 pb-8 pt-4">
             {navLinks.map((link) => {
               const isActive =

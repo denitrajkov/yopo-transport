@@ -44,8 +44,7 @@ export type BlogPost = {
 export const blogPosts: BlogPost[] = [
   {
     slug: "fleet-management-software-reduce-costs",
-    title:
-      "How Fleet Management Software Helps Transportation Companies Reduce Costs",
+    title: "How Fleet Management Software Cuts Costs",
     category: "Fleet Management",
     author: "Yopo Expedite Fleet Solutions Team",
     date: "2026-08-18",
@@ -55,8 +54,7 @@ export const blogPosts: BlogPost[] = [
     imageAlt: "Two operations staff reviewing fleet dashboards on multiple monitors",
     excerpt:
       "Fleet management software gives transportation companies the visibility and data they need to cut fuel, maintenance, and labor costs without sacrificing service.",
-    metaDescription:
-      "See how fleet management software helps trucking and transportation companies reduce fuel, maintenance, and labor costs through better visibility and automation.",
+    metaDescription: "See how tracking fuel use, service schedules and staff time can help a trucking fleet identify avoidable costs and plan maintenance.",
     keywords: [
       "fleet management software",
       "reduce fleet costs",
@@ -111,7 +109,7 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "gps-fleet-tracking-improves-driver-safety",
-    title: "5 Ways GPS Fleet Tracking Improves Driver Safety",
+    title: "5 Ways GPS Tracking Supports Driver Safety",
     category: "Safety",
     author: "Yopo Expedite Safety Team",
     date: "2026-08-04",
@@ -121,8 +119,7 @@ export const blogPosts: BlogPost[] = [
     imageAlt: "Fleet operations center monitoring live road and vehicle data on multiple screens",
     excerpt:
       "GPS fleet tracking is often framed as a compliance or efficiency tool, but its biggest impact may be on driver safety. Here's how.",
-    metaDescription:
-      "Discover five ways GPS fleet tracking improves driver safety — from identifying risky driving behavior to faster incident response and better fatigue management.",
+    metaDescription: "Explore five uses for GPS fleet tracking, including spotting risky driving patterns and helping dispatch respond to incidents.",
     keywords: [
       "GPS fleet tracking",
       "driver safety",
@@ -183,7 +180,7 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "complete-guide-to-fleet-management-systems",
-    title: "The Complete Guide to Fleet Management Systems",
+    title: "How Fleet Management Systems Work",
     category: "Fleet Management",
     author: "Yopo Expedite Editorial Team",
     date: "2026-07-21",
@@ -193,8 +190,7 @@ export const blogPosts: BlogPost[] = [
     imageAlt: "Semi-truck front grille, close up, parked in a yard",
     excerpt:
       "A practical, no-fluff overview of what fleet management systems actually do, the core components worth evaluating, and how to choose the right one for your operation.",
-    metaDescription:
-      "A complete guide to fleet management systems — what they are, their core components, the benefits they deliver, and how to choose the right platform for your fleet.",
+    metaDescription: "Compare the core features of fleet management systems and learn what to ask before selecting software for a trucking operation.",
     keywords: [
       "fleet management system",
       "FMS guide",
@@ -272,7 +268,7 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "route-optimization-reduce-fuel-costs",
-    title: "How Route Optimization Can Reduce Fuel Costs",
+    title: "How Route Optimization Reduces Fuel Costs",
     category: "Fuel & Costs",
     author: "Yopo Expedite Fleet Solutions Team",
     date: "2026-07-07",
@@ -282,8 +278,7 @@ export const blogPosts: BlogPost[] = [
     imageAlt: "Diesel fuel pump at a fueling station",
     excerpt:
       "Fuel is one of the largest controllable costs in trucking. Here's how route optimization software helps fleets cut fuel spend without cutting service.",
-    metaDescription:
-      "Learn how route optimization software helps transportation companies reduce fuel costs by cutting idle time, empty miles, and inefficient routing.",
+    metaDescription: "See how dispatchers use route planning to reduce empty miles, idle time and fuel consumption across a trucking fleet.",
     keywords: [
       "route optimization",
       "reduce fuel costs",
@@ -341,8 +336,7 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "real-time-fleet-visibility-matters",
-    title:
-      "Why Real-Time Fleet Visibility Matters for Modern Transportation Companies",
+    title: "Real-Time Fleet Visibility for Shippers",
     category: "Transportation",
     author: "Yopo Expedite Operations Team",
     date: "2026-06-23",
@@ -352,8 +346,7 @@ export const blogPosts: BlogPost[] = [
     imageAlt: "Truck driver speaking with a ground crew member beside the cab",
     excerpt:
       "Customers no longer accept 'it's on the way' as an answer. Here's why real-time visibility has become a competitive requirement for transportation companies.",
-    metaDescription:
-      "Learn why real-time fleet visibility has become essential for transportation companies — from more accurate ETAs to fewer check-calls and stronger customer trust.",
+    metaDescription: "Learn how shipment tracking helps shippers plan receiving appointments, check arrival estimates and respond to delays.",
     keywords: [
       "fleet visibility",
       "real-time tracking",
@@ -411,7 +404,7 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "preventive-maintenance-reduces-downtime",
-    title: "Fleet Maintenance: How Preventive Maintenance Reduces Downtime",
+    title: "How Preventive Maintenance Cuts Downtime",
     category: "Maintenance",
     author: "Yopo Expedite Fleet Operations Team",
     date: "2026-06-09",
@@ -481,7 +474,7 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "technology-transforming-trucking-industry",
-    title: "How Technology Is Transforming the Trucking Industry",
+    title: "How Technology Is Changing Trucking",
     category: "Technology",
     author: "Yopo Expedite Editorial Team",
     date: "2026-05-26",
@@ -551,7 +544,7 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "role-of-telematics-in-fleet-management",
-    title: "The Role of Telematics in Modern Fleet Management",
+    title: "Telematics in Fleet Management",
     category: "Technology",
     author: "Yopo Expedite Technology Team",
     date: "2026-05-12",
@@ -621,7 +614,7 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "improve-fleet-efficiency",
-    title: "How Transportation Companies Can Improve Fleet Efficiency",
+    title: "How to Improve Truck Fleet Efficiency",
     category: "Logistics",
     author: "Yopo Expedite Operations Team",
     date: "2026-04-28",
@@ -683,7 +676,7 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "dispatch-software-streamlines-fleet-operations",
-    title: "How Modern Dispatch Software Streamlines Daily Fleet Operations",
+    title: "How Dispatch Software Coordinates Loads",
     category: "Dispatch",
     author: "Yopo Expedite Dispatch Team",
     date: "2026-04-14",

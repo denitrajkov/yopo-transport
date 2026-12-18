@@ -1,5 +1,7 @@
 "use client";
 
+import { conversion } from "./GoogleAnalytics";
+
 import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { trackEvent } from "@/lib/fbq";
@@ -7,7 +9,7 @@ import { trackEvent } from "@/lib/fbq";
 type Status = "idle" | "submitting" | "success" | "error";
 
 const inputStyles =
-  "w-full rounded-lg border border-navy-900/15 bg-white px-4 py-3 text-sm text-navy-950 placeholder:text-navy-400 transition-colors duration-200 focus:border-purple-500 focus:outline-none focus:ring-2 focus:ring-purple-500/30";
+  "w-full rounded-lg border border-navy-900/15 bg-white px-4 py-3 text-sm text-navy-950 placeholder:text-navy-500 transition-colors duration-200 focus:border-purple-500 focus:outline-none focus:ring-2 focus:ring-purple-500/30";
 
 const labelStyles = "mb-1.5 block text-sm font-medium text-navy-900";
 
@@ -59,7 +61,10 @@ export function DispatchApplicationForm() {
       }
       const result = await response.json();
 
-      if (result.success) {
+      if (response.ok && result.success) {
+        if (!String(formData.get("website") ?? "").trim()) {
+          conversion("dispatch_application_submit");
+        }
         trackEvent("Lead");
         form.reset();
         router.push("/apply-for-dispatch/thank-you");
@@ -78,7 +83,7 @@ export function DispatchApplicationForm() {
         name="website"
         tabIndex={-1}
         autoComplete="off"
-        className="absolute left-[-9999px] h-0 w-0 opacity-0"
+        aria-label="Leave blank" className="absolute left-[-9999px] h-0 w-0 opacity-0"
         aria-hidden="true"
       />
       <div className="grid gap-6 sm:grid-cols-2">
@@ -171,7 +176,7 @@ export function DispatchApplicationForm() {
           type="file"
           required
           accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
-          className="block w-full rounded-lg text-sm text-navy-600 file:mr-4 file:rounded-full file:border-0 file:bg-purple-500 file:px-5 file:py-2.5 file:text-sm file:font-semibold file:text-navy-950 file:transition-colors file:duration-200 hover:file:bg-purple-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-500/30"
+          className="block w-full rounded-lg text-sm text-navy-600 file:mr-4 file:rounded-full file:border-0 file:bg-purple-500 file:px-5 file:py-2.5 file:text-sm file:font-semibold file:text-white file:transition-colors file:duration-200 hover:file:bg-purple-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-500/30"
         />
       </div>
 
@@ -193,7 +198,7 @@ export function DispatchApplicationForm() {
       <button
         type="submit"
         disabled={status === "submitting"}
-        className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-purple-500 px-7 py-3.5 text-sm font-semibold tracking-wide text-navy-950 transition-all duration-300 hover:bg-purple-400 hover:shadow-lg hover:shadow-purple-500/25 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
+        className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-purple-500 px-7 py-3.5 text-sm font-semibold tracking-wide text-white transition-all duration-300 hover:bg-purple-600 hover:shadow-lg hover:shadow-purple-500/25 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
       >
         {status === "submitting" ? "Submitting..." : "Submit Application"}
       </button>

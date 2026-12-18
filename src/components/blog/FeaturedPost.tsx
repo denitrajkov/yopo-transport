@@ -13,11 +13,10 @@ export function FeaturedPost({ post }: { post: BlogPost }) {
           src={post.image}
           alt={post.imageAlt}
           fill
-          priority
           sizes="(min-width: 1024px) 50vw, 100vw"
           className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
         />
-        <span className="absolute left-5 top-5 rounded-full bg-purple-500 px-3 py-1 text-[11px] font-semibold uppercase tracking-wide text-navy-950">
+        <span className="absolute left-5 top-5 rounded-full bg-purple-500 px-3 py-1 text-[11px] font-semibold uppercase tracking-wide text-white">
           Featured Article
         </span>
       </div>

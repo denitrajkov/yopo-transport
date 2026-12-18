@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMetadata, PageSchema } from "@/lib/seo";
 import Image from "next/image";
 import { SectionHeading } from "@/components/SectionHeading";
 import { ServiceCard } from "@/components/ServiceCard";
@@ -10,46 +10,22 @@ const pageTitle = "FTL, LTL & Expedited Freight Services | Yopo Expedite";
 const pageDescription =
   "Full truckload, LTL, and expedited freight services from a Chicago-area carrier. Reliable, safe, on-time transportation across the United States.";
 
-export const metadata: Metadata = {
-  title: { absolute: pageTitle },
-  description: pageDescription,
-  alternates: {
-    canonical: "/services",
-  },
-  openGraph: {
-    title: pageTitle,
-    description: pageDescription,
-    url: "/services",
-    siteName: "Yopo Expedite",
-    locale: "en_US",
-    type: "website",
-    images: [
-      {
-        url: "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?q=80&w=2200&auto=format&fit=crop",
-        alt: "Aerial view of shipping containers at a logistics port",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: pageTitle,
-    description: pageDescription,
-    images: [
-      "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?q=80&w=2200&auto=format&fit=crop",
-    ],
-  },
-};
+export const metadata = pageMetadata("/services", pageTitle, pageDescription,
+  "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?q=80&w=2200&auto=format&fit=crop", "Aerial view of shipping containers at a logistics port");
 
 export default function ServicesPage() {
   return (
     <>
+      <PageSchema path="/services" name={pageTitle.split(" | ")[0]} />
       <section className="relative flex min-h-[50vh] items-end overflow-hidden bg-navy-950 pb-16 pt-32">
         <div className="absolute inset-0">
           <Image
             src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?q=80&w=2200&auto=format&fit=crop"
             alt="Aerial view of shipping containers at a logistics port"
             fill
-            priority
+            loading="eager"
+            fetchPriority="high"
+            quality={65}
             sizes="100vw"
             className="object-cover"
           />
@@ -74,7 +50,7 @@ export default function ServicesPage() {
         <div className="container-page">
           <div className="grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
             {services.map((service) => (
-              <ServiceCard key={service.slug} service={service} />
+              <ServiceCard heading="h2" key={service.slug} service={service} />
             ))}
           </div>
         </div>

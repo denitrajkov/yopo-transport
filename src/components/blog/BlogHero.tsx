@@ -8,7 +8,8 @@ export function BlogHero() {
           src="https://images.unsplash.com/photo-1774116196662-a9e1e4fa1612?q=80&w=2200&auto=format&fit=crop"
           alt="Freight truck silhouetted against mountains at dusk"
           fill
-          priority
+          loading="eager"
+          fetchPriority="high"
           sizes="100vw"
           className="object-cover"
         />

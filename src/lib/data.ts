@@ -4,7 +4,7 @@ export const siteConfig = {
   tagline: "Freight Moved With Precision",
   description:
     "Yopo Expedite delivers premium freight transportation and logistics solutions across the United States, built on reliability, safety, and dedicated service.",
-  // Placeholder contact details — replace with real company information.
+  fmcsa: "https://safer.fmcsa.dot.gov/query.asp?query_param=USDOT&query_string=2435654&query_type=queryCarrierSnapshot&searchtype=ANY",
   phone: "+1 708 550 4407",
   email: "safety@yopoexpedite.com",
   careersEmail: "safety@yopoexpedite.com",
@@ -15,7 +15,7 @@ export const siteConfig = {
   mapsEmbedUrl: "https://www.google.com/maps?q=41.6177753,-87.6977153&z=16&output=embed",
 };
 
-// Placeholder social links — replace with your real profile URLs.
+
 export const socialLinks = [
   { name: "Facebook", href: "https://www.facebook.com/yopoexpediteinc" },
   { name: "Instagram", href: "https://www.instagram.com/yopoexpedite/" },
@@ -34,6 +34,7 @@ export const navLinks = [
 
 // Shown in the footer only, not the main nav.
 export const footerOnlyLinks = [
+  { href: "/fleet", label: "Fleet & Safety" },
   { href: "/careers", label: "Careers" },
   { href: "/become-a-driver", label: "Become a Driver" },
 ];
@@ -45,11 +46,19 @@ export type Service = {
   description: string;
   image: string;
   highlights: string[];
+  heading: string;
+  preparation: string;
+  question: string;
+  answer: string;
 };
 
 export const services: Service[] = [
   {
     slug: "freight-transportation",
+    heading: "Nationwide Freight Transportation",
+    preparation: "For a shipment leaving the Midwest, list the pickup and delivery ZIP codes, local appointment times and any intermediate stops in order. Include the receiving hours at each stop so dispatch can check the route before you commit to a delivery date.",
+    question: "What if my receiver changes an appointment?",
+    answer: "Contact dispatch with the load reference, the new window and a receiving contact. Ask for a revised arrival estimate before changing downstream dock bookings.",
     name: "Freight Transportation",
     shortDescription:
       "Comprehensive freight solutions engineered around your product, timeline, and budget.",
@@ -65,6 +74,10 @@ export const services: Service[] = [
   },
   {
     slug: "full-truckload",
+    heading: "Full Truckload Shipping (FTL)",
+    preparation: "Send the loaded dimensions and weight of each pallet, including overhang. Tell us which pallets can be stacked and whether the receiver needs a particular unloading order. A light shipment can still require a whole trailer when it takes up the available floor space.",
+    question: "Can I book a truck for a partial load?",
+    answer: "Yes. Exclusive use can make sense when a shipment needs to stay together or handling is a concern. For a few standard pallets with flexible timing, request an LTL comparison.",
     name: "Full Truckload (FTL)",
     shortDescription:
       "Exclusive trailer space for large shipments that need speed and simplicity.",
@@ -80,6 +93,10 @@ export const services: Service[] = [
   },
   {
     slug: "less-than-truckload",
+    heading: "Less Than Truckload Shipping (LTL)",
+    preparation: "Measure each wrapped pallet at its widest point, including the base, and weigh it with its packaging. Include the commodity, freight class if known, and any restrictions on stacking. Label each pallet with the destination and shipment reference.",
+    question: "What if a location has no dock?",
+    answer: "Flag that location in the quote request and explain what unloading equipment is available. Dispatch can check whether liftgate service or another arrangement is possible before pickup.",
     name: "Less Than Truckload (LTL)",
     shortDescription:
       "Cost-efficient shipping for smaller freight that doesn't require a full trailer.",
@@ -93,6 +110,42 @@ export const services: Service[] = [
       "Ideal for recurring smaller loads",
     ],
   },
+  {
+    slug: "dry-van",
+    name: "Dry Van Transportation",
+    heading: "53-Foot Dry Van Transportation",
+    image: "/images/trucks.png",
+    shortDescription: "Enclosed trailer space for packaged goods that travel at ambient temperature.",
+    description: "Our 53-foot dry vans shield boxed goods, pallets and other packaged freight from weather during transit. This option suits products that can tolerate temperature changes on the road and at loading docks.",
+    highlights: ["Enclosed trailers", "Palletized goods", "Dock-to-dock planning"],
+    preparation: "Send the height of your tallest loaded pallet and the width of your largest piece. Include the loading method and any securement instructions. A forklift entering from the rear needs room to position each unit, so trailer length alone cannot confirm fit.",
+    question: "Can a dry van keep a load cold?",
+    answer: "A standard dry van has no active refrigeration. Share any temperature limits before requesting equipment so dispatch can assess suitability.",
+  },
+  {
+    slug: "dedicated-transportation",
+    name: "Dedicated Transportation",
+    heading: "Dedicated Transportation for Recurring Loads",
+    image: "/images/yopo-freight.png",
+    shortDescription: "Plan recurring shipments around production runs and receiving schedules.",
+    description: "When a plant replenishes the same distribution center every week, a dedicated transportation plan gives both docks a common schedule. We review the lane, volume and equipment needs with you to determine what capacity can be reserved.",
+    highlights: ["Repeat lanes", "Volume planning", "Scheduled pickups"],
+    preparation: "Start with a typical week. List each shipping day, trailer count, dock window and expected loading time. Mark seasonal peaks separately so the team can distinguish regular demand from extra trips and agree on how changes should be communicated.",
+    question: "Is one shipment enough to get started?",
+    answer: "For a single delivery, request a truckload quote. If you expect that lane to repeat, include the next expected dates so we can discuss a recurring schedule.",
+  },
+  {
+    slug: "expedited-freight",
+    name: "Expedited Freight",
+    heading: "Expedited Freight for Time-Sensitive Shipments",
+    image: "/images/for-brokers.png",
+    shortDescription: "Check pickup availability and delivery options for a shipment with a tight deadline.",
+    description: "A delayed component or missed pickup can interrupt a production run. For an urgent load, dispatch checks when the freight will be ready, where a suitable truck can pick it up and whether the receiving window is feasible.",
+    highlights: ["Deadline review", "Pickup coordination", "24/7 dispatch"],
+    preparation: "Call dispatch with both ZIP codes, the earliest release time and the latest acceptable arrival, including time zones. Have the piece count, dimensions and weight ready. Provide an after-hours contact if the receiver must open a gate or arrange a special appointment.",
+    question: "Is a requested delivery time guaranteed?",
+    answer: "Wait for dispatch to confirm equipment and timing before booking. If a deadline is flexible, give a second delivery window so the team can compare options.",
+  },
 ];
 
 export type Stat = {
@@ -100,11 +153,10 @@ export type Stat = {
   value: string;
 };
 
-// Placeholder statistics — replace with your company's real, verified figures.
 export const stats: Stat[] = [
-  { value: "15+", label: "Years in Business" },
-  { value: "100+", label: "Carrier Partners" },
-  { value: "100%", label: "On-Time Delivery" },
+  { value: "FTL", label: "Full Truckload" },
+  { value: "LTL", label: "Less Than Truckload" },
+  { value: "53 ft", label: "Dry Vans" },
   { value: "24/7", label: "Dispatch Availability" },
 ];
 
@@ -147,80 +199,6 @@ export type Testimonial = {
   name: string;
   role: string;
 };
-
-// Sample testimonials for layout purposes — replace with real, permissioned client feedback.
-export const testimonials: Testimonial[] = [
-  {
-    id: "testimonial-1",
-    quote:
-      "Yopo Expedite has become our go-to carrier for time-sensitive freight. Their dispatch team communicates proactively, and we've never had a shipment arrive without warning if something changed.",
-    name: "Marcus Reyes",
-    role: "Operations Manager, Ridgeline Building Supply",
-  },
-  {
-    id: "testimonial-2",
-    quote:
-      "What stands out is how easy they are to reach. If there's ever a question about a load, someone picks up the phone and gives us a straight answer.",
-    name: "Dana Whitfield",
-    role: "Logistics Coordinator, Harborline Foods",
-  },
-  {
-    id: "testimonial-3",
-    quote:
-      "We switched most of our regional freight to Yopo Expedite last year and haven't looked back. On-time performance has been consistently strong.",
-    name: "Carlos Medina",
-    role: "Supply Chain Manager, Pinnacle Industrial Supply",
-  },
-  {
-    id: "testimonial-4",
-    quote:
-      "Their dedicated fleet option gave us the predictability we needed during our busiest season. Same drivers, same schedule, no surprises.",
-    name: "Rachel Osei",
-    role: "Distribution Manager, Northgate Wholesale",
-  },
-  {
-    id: "testimonial-5",
-    quote:
-      "From the first quote to final delivery, everything was handled professionally. Paperwork was accurate and on time, which makes our accounting team happy too.",
-    name: "Tom Bradshaw",
-    role: "Owner, Bradshaw Millwork",
-  },
-  {
-    id: "testimonial-6",
-    quote:
-      "We ship a lot of LTL freight, and Yopo Expedite has been transparent about pricing and timelines every step of the way.",
-    name: "Priya Nair",
-    role: "Procurement Lead, Summit Retail Group",
-  },
-  {
-    id: "testimonial-7",
-    quote:
-      "Their drivers are professional and easy to work with at our dock. Loading and unloading has never been a hassle.",
-    name: "Jerome Castillo",
-    role: "Warehouse Supervisor, Coastal Produce Partners",
-  },
-  {
-    id: "testimonial-8",
-    quote:
-      "When a delivery window changed on short notice, their team adjusted the route and kept us updated the whole time. That kind of responsiveness is rare.",
-    name: "Elena Vasquez",
-    role: "Operations Director, Meridian Auto Parts",
-  },
-  {
-    id: "testimonial-9",
-    quote:
-      "We've worked with several carriers over the years, and Yopo Expedite is one of the few that treats every shipment like it matters, big or small.",
-    name: "Grant Whitmore",
-    role: "General Manager, Whitmore & Sons Distribution",
-  },
-  {
-    id: "testimonial-10",
-    quote:
-      "Reliable, communicative, and fair on pricing. Exactly what we look for in a long-term transportation partner.",
-    name: "Lindsay Park",
-    role: "Director of Logistics, Alderbrook Manufacturing",
-  },
-];
 
 export type ValueIcon =
   | "safety"
@@ -322,7 +300,7 @@ export type TeamMember = {
   email: string;
 };
 
-// Placeholder team members — replace with real staff information and photos.
+
 export const teamMembers: TeamMember[] = [
   {
     id: "team-1",
@@ -741,6 +719,8 @@ export const serviceOptions = [
   "Long-Distance Transportation",
   "Regional Transportation",
   "Dedicated Transportation",
+  "Dry Van Transportation",
+  "Expedited Freight",
   "Logistics Solutions",
   "Other / Not Sure",
 ];

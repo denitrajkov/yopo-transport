@@ -1,4 +1,5 @@
-import type { Metadata } from "next";
+import { pageMetadata, PageSchema } from "@/lib/seo";
+import Link from "next/link";
 import Image from "next/image";
 import { SectionHeading } from "@/components/SectionHeading";
 import { CTASection } from "@/components/CTASection";
@@ -9,33 +10,8 @@ const pageTitle = "About Yopo Expedite | Chicago-Area Trucking Company";
 const pageDescription =
   "Yopo Expedite is a Markham, IL trucking company delivering safe, reliable freight across the US. Learn about our team, values, and commitment to service.";
 
-export const metadata: Metadata = {
-  title: { absolute: pageTitle },
-  description: pageDescription,
-  alternates: {
-    canonical: "/about",
-  },
-  openGraph: {
-    title: pageTitle,
-    description: pageDescription,
-    url: "/about",
-    siteName: "Yopo Expedite",
-    locale: "en_US",
-    type: "website",
-    images: [
-      {
-        url: "/images/trucks.png",
-        alt: "Fleet of Yopo Expedite trucks parked at the distribution yard",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: pageTitle,
-    description: pageDescription,
-    images: ["/images/trucks.png"],
-  },
-};
+export const metadata = pageMetadata("/about", pageTitle, pageDescription,
+  "/images/trucks.png", "Fleet of Yopo Expedite trucks parked at the distribution yard");
 
 const commitments = [
   {
@@ -58,13 +34,15 @@ const commitments = [
 export default function AboutPage() {
   return (
     <>
+      <PageSchema path="/about" name={pageTitle.split(" | ")[0]} />
       <section className="relative flex min-h-[70vh] items-end overflow-hidden bg-navy-950 pb-16 pt-32">
         <div className="absolute inset-0">
           <Image
             src="/images/trucks.png"
             alt="Fleet of Yopo Expedite trucks parked at the distribution yard"
             fill
-            priority
+            loading="eager"
+            fetchPriority="high"
             sizes="100vw"
             className="object-cover object-[center_60%]"
           />
@@ -102,10 +80,9 @@ export default function AboutPage() {
                 follows through on what it promises.
               </p>
               <p>
-                {"[Placeholder]"} Today, we continue to grow our carrier network
-                and service offerings while staying focused on the fundamentals:
-                safety, reliability, and honest communication with every
-                customer we serve.
+                From Markham in the Greater Chicago area, we coordinate freight across the Midwest and nationwide.
+                <Link className="ml-1 underline" href="/fleet">Explore our fleet and carrier credentials</Link> or
+                <Link className="ml-1 underline" href="/contact">contact dispatch</Link> about a lane.
               </p>
             </div>
           </div>

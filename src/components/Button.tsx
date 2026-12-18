@@ -5,13 +5,13 @@ type Variant = "primary" | "primary-white" | "secondary" | "purple-outline";
 
 const variantStyles: Record<Variant, string> = {
   primary:
-    "bg-purple-500 text-navy-950 hover:bg-purple-400 shadow-lg shadow-purple-950/20 hover:shadow-purple-500/30",
+    "bg-purple-500 text-white hover:bg-purple-600 shadow-lg shadow-purple-950/20 hover:shadow-purple-500/30",
   "primary-white":
-    "bg-purple-500 text-white hover:bg-purple-400 shadow-lg shadow-purple-950/20 hover:shadow-purple-500/30",
+    "bg-purple-500 text-white hover:bg-purple-600 shadow-lg shadow-purple-950/20 hover:shadow-purple-500/30",
   secondary:
     "bg-transparent text-white border border-white/30 hover:border-white/70 hover:bg-white/5",
   "purple-outline":
-    "bg-transparent text-purple-600 border-2 border-purple-500 hover:bg-purple-500 hover:text-navy-950 hover:shadow-lg hover:shadow-purple-500/25",
+    "bg-transparent text-purple-600 border-2 border-purple-500 hover:bg-purple-500 hover:text-white hover:shadow-lg hover:shadow-purple-500/25",
 };
 
 const baseStyles =

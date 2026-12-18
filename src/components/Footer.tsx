@@ -66,7 +66,10 @@ export function Footer() {
             </span>
           </Link>
           <p className="mt-4 max-w-sm text-sm leading-relaxed text-navy-300">
-            {siteConfig.description}
+            Yopo Expedite Inc. provides nationwide freight transportation from Markham, Illinois.
+            <a className="mt-3 block underline" href={siteConfig.fmcsa}>
+              FMCSA record &middot; USDOT 2435654 &middot; MC 675808
+            </a>
           </p>
           <div className="mt-6 flex items-center gap-3">
             {socialLinks.map((social) => (
@@ -85,9 +88,9 @@ export function Footer() {
         </div>
 
         <div>
-          <h3 className="text-sm font-semibold uppercase tracking-wider text-white">
+          <h2 className="text-sm font-semibold uppercase tracking-wider text-white">
             Company
-          </h3>
+          </h2>
           <ul className="mt-4 space-y-3">
             {[...navLinks, ...footerOnlyLinks].map((link) => (
               <li key={link.href}>
@@ -103,14 +106,14 @@ export function Footer() {
         </div>
 
         <div>
-          <h3 className="text-sm font-semibold uppercase tracking-wider text-white">
+          <h2 className="text-sm font-semibold uppercase tracking-wider text-white">
             Services
-          </h3>
+          </h2>
           <ul className="mt-4 space-y-3">
-            {services.slice(0, 5).map((service) => (
+            {services.map((service) => (
               <li key={service.slug}>
                 <Link
-                  href={`/services#${service.slug}`}
+                  href={`/services/${service.slug}`}
                   className="text-sm text-navy-300 transition-colors hover:text-purple-400"
                 >
                   {service.name}
@@ -121,9 +124,9 @@ export function Footer() {
         </div>
 
         <div>
-          <h3 className="text-sm font-semibold uppercase tracking-wider text-white">
+          <h2 className="text-sm font-semibold uppercase tracking-wider text-white">
             Contact
-          </h3>
+          </h2>
           <ul className="mt-4 space-y-3 text-sm text-navy-300">
             <li>
               <a

@@ -2,8 +2,6 @@ import { NextResponse } from "next/server";
 import { Resend } from "resend";
 import { getClientIp, isRateLimited } from "@/lib/rateLimit";
 
-const resend = new Resend(process.env.RESEND_API_KEY);
-
 // Where chatbot leads are emailed (same inbox as driver applications).
 const LEAD_INBOX = "safety@yopoexpedite.com";
 
@@ -61,6 +59,7 @@ export async function POST(request: Request) {
     const safeQuestion = escapeHtml(question || "(no question — wants a call)");
     const safePage = escapeHtml(page || "unknown");
 
+    const resend = new Resend(process.env.RESEND_API_KEY);
     const { error } = await resend.emails.send({
       from: "Yopo Expedite Chatbot <applications@yopoexpedite.com>",
       to: LEAD_INBOX,

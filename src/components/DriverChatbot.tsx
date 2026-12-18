@@ -133,9 +133,9 @@ export function DriverChatbot() {
   const quickButton =
     "w-full rounded-full border border-purple-500 bg-white px-4 py-2 text-left text-sm text-purple-700 transition-colors duration-200 hover:bg-purple-50";
   const primaryButton =
-    "block w-full rounded-full bg-purple-500 px-4 py-2 text-center text-sm font-semibold text-navy-950 transition-colors duration-200 hover:bg-purple-400";
+    "block w-full rounded-full bg-purple-500 px-4 py-2 text-center text-sm font-semibold text-white transition-colors duration-200 hover:bg-purple-600";
   const fieldStyles =
-    "w-full rounded-lg border border-navy-900/15 bg-white px-3 py-2 text-sm text-navy-950 placeholder:text-navy-400 focus:border-purple-500 focus:outline-none focus:ring-2 focus:ring-purple-500/30";
+    "w-full rounded-lg border border-navy-900/15 bg-white px-3 py-2 text-sm text-navy-950 placeholder:text-navy-500 focus:border-purple-500 focus:outline-none focus:ring-2 focus:ring-purple-500/30";
 
   if (cookieBannerOpen) return null;
 
@@ -263,7 +263,7 @@ export function DriverChatbot() {
                 <button
                   type="submit"
                   aria-label="Send"
-                  className="shrink-0 rounded-lg bg-purple-500 px-3 text-navy-950 transition-colors hover:bg-purple-400"
+                  className="shrink-0 rounded-lg bg-purple-500 px-3 text-white transition-colors hover:bg-purple-600"
                 >
                   <SendIcon />
                 </button>
@@ -278,7 +278,7 @@ export function DriverChatbot() {
         onClick={() => setOpen((value) => !value)}
         aria-label={open ? "Close chat" : "Chat with us"}
         aria-expanded={open}
-        className="flex h-14 w-14 items-center justify-center rounded-full bg-purple-500 text-navy-950 shadow-[0_8px_24px_rgba(8,15,26,0.35)] transition-transform duration-200 hover:scale-105 hover:bg-purple-400"
+        className="flex h-14 w-14 items-center justify-center rounded-full bg-purple-500 text-white shadow-[0_8px_24px_rgba(8,15,26,0.35)] transition-transform duration-200 hover:scale-105 hover:bg-purple-600"
       >
         {open ? <CloseIcon /> : <ChatIcon />}
       </button>

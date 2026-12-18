@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMetadata, PageSchema } from "@/lib/seo";
 import Image from "next/image";
 import type { ReactNode } from "react";
 import { Button } from "@/components/Button";
@@ -9,33 +9,8 @@ const pageTitle = "Trusted Carrier Partner for Freight Brokers | Yopo Expedite";
 const pageDescription =
   "Freight brokers rely on Yopo Expedite for consistent capacity, clear communication, and on-time delivery — with cross-dock support in Markham, IL and Waterloo, IA.";
 
-export const metadata: Metadata = {
-  title: { absolute: pageTitle },
-  description: pageDescription,
-  alternates: {
-    canonical: "/for-brokers",
-  },
-  openGraph: {
-    title: pageTitle,
-    description: pageDescription,
-    url: "/for-brokers",
-    siteName: "Yopo Expedite",
-    locale: "en_US",
-    type: "website",
-    images: [
-      {
-        url: "/images/for-brokers.png",
-        alt: "Aerial view of a freight truck on a highway between fields",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: pageTitle,
-    description: pageDescription,
-    images: ["/images/for-brokers.png"],
-  },
-};
+export const metadata = pageMetadata("/for-brokers", pageTitle, pageDescription,
+  "/images/for-brokers.png", "Aerial view of a freight truck on a highway between fields");
 
 const iconProps = {
   className: "h-6 w-6",
@@ -97,9 +72,9 @@ const reasons: Reason[] = [
     ),
   },
   {
-    title: "$250K Cargo Insurance",
+    title: "Cargo Insurance",
     description:
-      "Your freight is protected with up to $250,000 in cargo insurance, providing added peace of mind with every shipment.",
+      "Ask for a current certificate and confirm coverage for your commodity before booking.",
     icon: (
       <svg {...iconProps}>
         <path
@@ -116,9 +91,9 @@ const reasons: Reason[] = [
     ),
   },
   {
-    title: "170+ Dry Vans",
+    title: "Dry Van Capacity",
     description:
-      "With a fleet of 170+ dry vans, we have the capacity to handle a wide range of freight transportation needs.",
+      "Share pallet counts and dimensions so dispatch can check trailer availability.",
     icon: (
       <svg {...iconProps}>
         <rect x="3" y="7" width="18" height="11" rx="1.5" />
@@ -127,9 +102,9 @@ const reasons: Reason[] = [
     ),
   },
   {
-    title: "7,000+ Loads Annually",
+    title: "Load Coordination",
     description:
-      "Our team handles over 7,000 loads every year, demonstrating our experience, capacity, and commitment to reliable service.",
+      "Confirm pickup appointments and who should receive delivery updates before dispatch.",
     icon: (
       <svg {...iconProps}>
         <path
@@ -223,13 +198,15 @@ const bookingSteps = [
 export default function ForBrokersPage() {
   return (
     <>
+      <PageSchema path="/for-brokers" name={pageTitle.split(" | ")[0]} />
       <section className="relative flex min-h-[50vh] items-end overflow-hidden bg-navy-950 pb-16 pt-32">
         <div className="absolute inset-0">
           <Image
             src="/images/for-brokers.png"
             alt="Aerial view of a freight truck on a highway between fields"
             fill
-            priority
+            loading="eager"
+            fetchPriority="high"
             sizes="100vw"
             className="object-cover"
           />
@@ -248,7 +225,7 @@ export default function ForBrokersPage() {
           </p>
           <div className="mt-9 flex flex-col gap-4 sm:flex-row">
             <Button href="/contact" variant="primary">
-              Get a Quote
+              Request a Freight Quote
             </Button>
             <a
               href={`tel:${siteConfig.phone.replace(/[^\d+]/g, "")}`}
@@ -356,7 +333,7 @@ export default function ForBrokersPage() {
                 key={step.title}
                 className="group relative rounded-2xl border border-purple-500/40 bg-white p-7 shadow-sm transition-all duration-500 hover:-translate-y-1.5 hover:border-purple-500/70 hover:shadow-xl hover:shadow-navy-900/10"
               >
-                <span className="font-display text-4xl font-semibold text-purple-600/40 transition-colors duration-500 group-hover:text-purple-600/70">
+                <span className="font-display text-4xl font-semibold text-purple-600/75 transition-colors duration-500 group-hover:text-purple-600">
                   {String(index + 1).padStart(2, "0")}
                 </span>
                 <h3 className="font-display mt-4 text-lg font-semibold text-navy-950">
@@ -395,7 +372,7 @@ export default function ForBrokersPage() {
             </Button>
             <a
               href={`mailto:${siteConfig.email}`}
-              className="inline-flex items-center justify-center rounded-full border-2 border-purple-500 px-7 py-3.5 text-sm font-semibold tracking-wide text-purple-600 transition-all duration-300 hover:bg-purple-500 hover:text-navy-950"
+              className="inline-flex items-center justify-center rounded-full border-2 border-purple-500 px-7 py-3.5 text-sm font-semibold tracking-wide text-purple-600 transition-all duration-300 hover:bg-purple-500 hover:text-white"
             >
               {siteConfig.email}
             </a>

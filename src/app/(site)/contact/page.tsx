@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMetadata, PageSchema } from "@/lib/seo";
 import Image from "next/image";
 import { ContactForm } from "@/components/ContactForm";
 import { siteConfig } from "@/lib/data";
@@ -7,33 +7,8 @@ const pageTitle = "Contact Us & Request a Freight Quote | Yopo Expedite";
 const pageDescription =
   "Request a freight quote or contact Yopo Expedite in Markham, IL. Call +1 708 550 4407 — fast responses for shippers, brokers, and drivers.";
 
-export const metadata: Metadata = {
-  title: { absolute: pageTitle },
-  description: pageDescription,
-  alternates: {
-    canonical: "/contact",
-  },
-  openGraph: {
-    title: pageTitle,
-    description: pageDescription,
-    url: "/contact",
-    siteName: "Yopo Expedite",
-    locale: "en_US",
-    type: "website",
-    images: [
-      {
-        url: "/images/yopo-our-story-draft.png",
-        alt: "Yopo Expedite freight trailers staged at the distribution yard",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: pageTitle,
-    description: pageDescription,
-    images: ["/images/yopo-our-story-draft.png"],
-  },
-};
+export const metadata = pageMetadata("/contact", pageTitle, pageDescription,
+  "/images/yopo-our-story-draft.png", "Yopo Expedite freight trailers staged at the distribution yard");
 
 const contactDetails = [
   {
@@ -61,13 +36,15 @@ const contactDetails = [
 export default function ContactPage() {
   return (
     <>
+      <PageSchema path="/contact" name={pageTitle.split(" | ")[0]} />
       <section className="relative flex min-h-[50vh] items-end overflow-hidden bg-navy-950 pb-16 pt-32">
         <div className="absolute inset-0">
           <Image
             src="/images/yopo-our-story-draft.png"
             alt="Yopo Expedite freight trailers staged at the distribution yard"
             fill
-            priority
+            loading="eager"
+            fetchPriority="high"
             sizes="100vw"
             className="object-cover"
           />
@@ -78,7 +55,7 @@ export default function ContactPage() {
             Contact Us
           </span>
           <h1 className="font-display text-balance max-w-3xl text-4xl font-semibold leading-tight text-white sm:text-5xl">
-            Get a Quote
+            Request a Freight Quote
           </h1>
           <p className="mt-5 max-w-xl text-balance text-base leading-relaxed text-navy-100/85 sm:text-lg">
             Tell us about your shipment and our team will follow up with a
@@ -94,12 +71,12 @@ export default function ContactPage() {
             <div className="space-y-8">
               <div className="rounded-2xl border border-navy-900/10 bg-white p-7">
                 <h2 className="font-display text-lg font-semibold text-navy-950">
-                  Get in Touch
+                  Yopo Expedite Inc. in Markham, IL
                 </h2>
                 <dl className="mt-5 space-y-4">
                   {contactDetails.map((detail) => (
                     <div key={detail.label}>
-                      <dt className="text-xs font-medium uppercase tracking-wider text-navy-400">
+                      <dt className="text-xs font-medium uppercase tracking-wider text-navy-500">
                         {detail.label}
                       </dt>
                       <dd className="mt-1 text-sm text-navy-800">
