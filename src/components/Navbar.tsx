@@ -15,7 +15,7 @@ export function Navbar() {
   // Native fragment navigation also moves keyboard focus to the form.
   const DriverLink = onApplication ? "a" : Link;
   const driverHref = onApplication ? "#application" : "/become-a-driver";
-  const driverLabel = onApplication ? "Apply Now" : "Owner Operators";
+  const driverLabel = onApplication ? "Apply Now" : "Become a Driver";
 
   if (pathname !== previousPathname) {
     setPreviousPathname(pathname);
